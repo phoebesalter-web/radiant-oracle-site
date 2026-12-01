@@ -886,6 +886,50 @@ CARDS = [
 
 e = html.escape
 
+# Cards using the new wording. Add more card ids here as each is approved.
+NEW_WORDING = {"11-12"}
+
+def card_id(card):
+    return f'{card["a"]}-{card["b"]}'
+
+COME_BACK = """    <div class="step">
+      <p class="label">Come back to yourself</p>
+      <p>Take one more gentle breath.</p>
+      <p>Feel your feet on the ground and notice how your body feels now.</p>
+      <p>Return to the affirmation and the question you've just explored.</p>
+      <p>What feels different, if anything?</p>
+      <p>Perhaps something has become clearer. Perhaps you've noticed resistance, excitement or a question you hadn't considered before.</p>
+      <p>There's no right response.</p>
+      <p class="questions">What feels true for me now?<br>Is there one small step I genuinely want to take?</p>
+      <p>You don't have to decide anything today.</p>
+      <p>Your own response is what matters.</p>
+    </div>
+"""
+
+OLD_MEET = """  <section class="meet">
+    <h2>If this was hard to reach</h2>
+    <p>Some shifts come more easily with someone beside you. I'm Phoebe, of Radiant Oracle: a PSYCH-K® coach, Human Design coach, astrologer and tarot coach, and a long-time explorer of the Gene Keys. I work one to one and in groups, helping you change the beliefs that hold you back and read your own life more clearly.</p>
+    <p>Follow along on Instagram for more practices, or message me there to see how I can help.</p>
+    <div class="links">
+      <a href="https://www.instagram.com/radiant.oracle/">Instagram</a>
+    </div>
+  </section>
+"""
+
+NEW_MEET = """  <section class="meet">
+    <h2>A little more about Phoebe</h2>
+    <p class="meet-lead">Your answers are already within you. I help you hear them more clearly.</p>
+    <p>I'm Phoebe, creator of Radiant Oracle.</p>
+    <p>Sometimes a moment of reflection opens a bigger question. You might recognise a familiar pattern, notice something you'd like to change or feel curious about what comes next.</p>
+    <p>Through PSYCH-K®, Human Design, Astrology and Tarot, I work with women who want to understand themselves more deeply, explore the beliefs shaping their choices and develop greater trust in their own inner knowing.</p>
+    <p>I offer one-to-one sessions and group experiences.</p>
+    <p>If you'd like to explore something privately, you're welcome to send me an enquiry.</p>
+    <div class="links">
+      <a href="https://www.instagram.com/radiant.oracle/">Connect on Instagram</a>
+    </div>
+  </section>
+"""
+
 def journey(card, lead, other):
     L = card["lead"][lead]
     q = "<br>".join(e(x) for x in L["q"])
@@ -912,7 +956,7 @@ def journey(card, lead, other):
       <p class="label">Sit with it</p>
       <p class="questions">{q}</p>
     </div>
-  </section>
+{COME_BACK if card_id(card) in NEW_WORDING else ""}  </section>
 '''
 
 THEMES = {
@@ -994,15 +1038,7 @@ def page(card):
 
 {journey(card, a, b)}
 {journey(card, b, a)}
-  <section class="meet">
-    <h2>If this was hard to reach</h2>
-    <p>Some shifts come more easily with someone beside you. I'm Phoebe, of Radiant Oracle: a PSYCH-K® coach, Human Design coach, astrologer and tarot coach, and a long-time explorer of the Gene Keys. I work one to one and in groups, helping you change the beliefs that hold you back and read your own life more clearly.</p>
-    <p>Follow along on Instagram for more practices, or message me there to see how I can help.</p>
-    <div class="links">
-      <a href="https://www.instagram.com/radiant.oracle/">Instagram</a>
-    </div>
-  </section>
-
+{NEW_MEET if card_id(card) in NEW_WORDING else OLD_MEET}
   <footer>A kinder you · A brighter tomorrow</footer>
 
 </main>
