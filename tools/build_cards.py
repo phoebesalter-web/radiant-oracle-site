@@ -888,6 +888,7 @@ e = html.escape
 
 # Cards using the new wording. Add more card ids here as each is approved.
 NEW_WORDING = {"11-12"}
+CHOOSE_HEADING = "Keys to explore"
 
 def card_id(card):
     return f'{card["a"]}-{card["b"]}'
@@ -1024,7 +1025,7 @@ def page(card):
 
   <p class="intro">Every card holds a pair. Discover how they meet.</p>
 
-  <p class="choose">Which one chose you?</p>
+  <p class="choose">{CHOOSE_HEADING if card_id(card) in NEW_WORDING else "Which one chose you?"}</p>
   <div class="pair">
     <button class="pick" data-lead="{a}" aria-pressed="false">
       <span class="num">KEY {a}</span>
