@@ -4,11 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Keys 24 &amp; 44 · Phoebe Affirmations</title>
-<meta name="description" content="I welcome the quiet space where new ideas arrive. I recognise my true allies. Discover how they meet.">
+<meta name="description" content="Keys 24 and 44 · Phoebe Affirmations.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Lato:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
+<style>.pair .pick { text-decoration: none; color: inherit; display: block; }</style>
+<script>
+  /* Old links such as /keys/24-44/#44 go straight to that key's own page. */
+  (function () {
+    var h = location.hash.replace('#', '');
+    if (h === '24' || h === '44') location.replace('../' + h + '/');
+  })();
+</script>
 </head>
 <body>
 <main>
@@ -19,98 +27,20 @@
     <div class="tag">Affirmations</div>
   </header>
 
-  <p class="intro">Every card holds a pair. Discover how they meet.</p>
-
-  <p class="choose">Which one chose you?</p>
+  <p class="choose">Keys to explore</p>
   <div class="pair">
-    <button class="pick" data-lead="24" aria-pressed="false">
+    <a class="pick" href="../24/">
       <span class="num">KEY 24</span>
       <span class="line">I welcome the quiet space where new ideas arrive.</span>
-    </button>
-    <button class="pick" data-lead="44" aria-pressed="false">
+    </a>
+    <a class="pick" href="../44/">
       <span class="num">KEY 44</span>
       <span class="line">I recognise my true allies.</span>
-    </button>
+    </a>
   </div>
-
-  <!-- Key 24 leads -->
-  <section class="journey" id="lead-24" hidden>
-    <div class="step">
-      <p class="label">The card that chose you</p>
-      <p class="affirmation">I welcome the quiet space where new ideas arrive.</p>
-      <p>This is Key 24, Quiet Space. New ideas rarely come when we&#x27;re straining for them. They arrive in the pauses, when the mind finally rests.</p>
-    </div>
-    <div class="step">
-      <p class="label">Turn the card around</p>
-      <p class="affirmation">I recognise my true allies.</p>
-      <p>Every key has a partner, its other half. Yours is Key 44, True Allies, which brings your ideas to life with the right people beside you.</p>
-    </div>
-    <div class="step">
-      <p class="label">Try this</p>
-      <p class="practice">Let your eyes go soft and unfocused, as if gazing at a far horizon. Breathe slowly. For a few breaths, don&#x27;t think about anything. Just leave space.</p>
-    </div>
-    <div class="step">
-      <p class="label">Sit with it</p>
-      <p class="questions">Where can I make more quiet space in my day?</p>
-    </div>
-  </section>
-
-  <!-- Key 44 leads -->
-  <section class="journey" id="lead-44" hidden>
-    <div class="step">
-      <p class="label">The card that chose you</p>
-      <p class="affirmation">I recognise my true allies.</p>
-      <p>This is Key 44, True Allies. Some people simply fit. Your instincts can recognise who&#x27;s truly on your side, and who brings out your best.</p>
-    </div>
-    <div class="step">
-      <p class="label">Turn the card around</p>
-      <p class="affirmation">I welcome the quiet space where new ideas arrive.</p>
-      <p>Every key has a partner, its other half. Yours is Key 24, Quiet Space, which gives your partnerships fresh ideas to grow from.</p>
-    </div>
-    <div class="step">
-      <p class="label">Try this</p>
-      <p class="practice">Bring to mind three people in your life, one at a time. Notice how your body responds to each: lighter, heavier, warmer, tighter. Trust what you feel.</p>
-    </div>
-    <div class="step">
-      <p class="label">Sit with it</p>
-      <p class="questions">Who leaves me feeling more like myself?<br>How could I spend more time with them?</p>
-    </div>
-  </section>
-
-  <section class="meet">
-    <h2>If this was hard to reach</h2>
-    <p>Some shifts come more easily with someone beside you. I'm Phoebe, of Radiant Oracle: a PSYCH-K® coach, Human Design coach, astrologer and tarot coach, and a long-time explorer of the Gene Keys. I work one to one and in groups, helping you change the beliefs that hold you back and read your own life more clearly.</p>
-    <p>Follow along on Instagram for more practices, or message me there to see how I can help.</p>
-    <div class="links">
-      <a href="https://www.instagram.com/radiant.oracle/">Instagram</a>
-    </div>
-  </section>
 
   <footer>A kinder you · A brighter tomorrow</footer>
 
 </main>
-<script>
-  (function () {
-    var keys = ['24', '44'];
-    var picks = document.querySelectorAll('.pick');
-    function show(lead, scroll) {
-      picks.forEach(function (btn) {
-        btn.setAttribute('aria-pressed', btn.dataset.lead === lead ? 'true' : 'false');
-      });
-      keys.forEach(function (k) {
-        document.getElementById('lead-' + k).hidden = (k !== lead);
-      });
-      if (scroll) document.getElementById('lead-' + lead).scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-    picks.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        history.replaceState(null, '', '#' + btn.dataset.lead);
-        show(btn.dataset.lead, true);
-      });
-    });
-    var start = location.hash.replace('#', '');
-    if (keys.indexOf(start) !== -1) show(start, false);
-  })();
-</script>
 </body>
 </html>

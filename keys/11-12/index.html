@@ -4,65 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Keys 11 &amp; 12 · Phoebe Affirmations</title>
-<meta name="description" content="I honour the dreams that light me up. I choose my words with care and courage. Discover how they meet.">
+<meta name="description" content="Keys 11 and 12 · Phoebe Affirmations.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Lato:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
-<style>
-  :root { --ka: #c9b6e4; --ka-deep: #5e4a86; --kb: #a9d2e6; --kb-deep: #2f6683; }
-  body {
-    background-image:
-      radial-gradient(ellipse at 0% 0%, var(--ka) 0%, transparent 55%),
-      radial-gradient(ellipse at 100% 100%, var(--kb) 0%, transparent 55%),
-      linear-gradient(170deg, color-mix(in srgb, var(--ka) 30%, var(--cream)) 0%, var(--cream) 45%, color-mix(in srgb, var(--kb) 30%, var(--cream)) 100%);
-    background-attachment: scroll;
-    background-size: 100% 60%, 100% 60%, 100% 100%;
-    background-position: top left, bottom right, top left;
-    background-repeat: no-repeat;
-    min-height: 100vh;
-  }
-  .pick[data-lead="11"] { border-color: var(--ka); background: color-mix(in srgb, var(--ka) 14%, var(--paper)); }
-  .pick[data-lead="12"] { border-color: var(--kb); background: color-mix(in srgb, var(--kb) 14%, var(--paper)); }
-  .pick[data-lead="11"] .num { color: var(--ka-deep); }
-  .pick[data-lead="12"] .num { color: var(--kb-deep); }
-  .pick[data-lead="11"][aria-pressed="true"] { box-shadow: 0 0 0 2px var(--ka), 0 10px 30px color-mix(in srgb, var(--ka) 45%, transparent); }
-  .pick[data-lead="12"][aria-pressed="true"] { box-shadow: 0 0 0 2px var(--kb), 0 10px 30px color-mix(in srgb, var(--kb) 45%, transparent); }
-  #lead-11 { border-color: var(--ka); background: linear-gradient(180deg, color-mix(in srgb, var(--ka) 16%, var(--paper)) 0%, var(--paper) 45%, color-mix(in srgb, var(--kb) 16%, var(--paper)) 100%); }
-  #lead-12 { border-color: var(--kb); background: linear-gradient(180deg, color-mix(in srgb, var(--kb) 16%, var(--paper)) 0%, var(--paper) 45%, color-mix(in srgb, var(--ka) 16%, var(--paper)) 100%); }
-  #lead-11 .step:first-child .label { color: var(--ka-deep); }
-  #lead-11 .step:nth-child(2) .label { color: var(--kb-deep); }
-  #lead-12 .step:first-child .label { color: var(--kb-deep); }
-  #lead-12 .step:nth-child(2) .label { color: var(--ka-deep); }
-  #lead-11 .step + .step, #lead-12 .step + .step { border-top-color: color-mix(in srgb, var(--ka) 50%, var(--kb)); }
-</style>
-<style>
-  /* Key 12 progressive-reveal experiment (scoped to #lead-12 only) */
-  #lead-12 .rx-next { margin: 22px 0 4px; text-align: center; }
-  #lead-12 .rx-btn {
-    font: inherit; font-weight: 700; font-size: 17px; letter-spacing: .02em;
-    min-height: 52px; width: 100%; max-width: 360px; padding: 14px 24px;
-    color: var(--kb-deep, #2f6683); background: color-mix(in srgb, var(--kb, #a9d2e6) 22%, var(--paper));
-    border: 2px solid var(--kb, #a9d2e6); border-radius: 999px; cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-  }
-  #lead-12 .rx-btn:hover { background: color-mix(in srgb, var(--kb, #a9d2e6) 38%, var(--paper)); }
-  #lead-12 .rx-btn:focus-visible, #lead-12 .label:focus-visible { outline: 3px solid var(--kb-deep, #2f6683); outline-offset: 3px; }
-  #lead-12 .label:focus { outline: none; }
-  #lead-12 .rx-next[hidden], #lead-12 .step[hidden] { display: none; }
-  #rx-meet[hidden] { display: none; }
-  @media (prefers-reduced-motion: no-preference) {
-    #lead-12 .step.rx-in { animation: rxFade .5s ease both; }
-    @keyframes rxFade { from { opacity: 0; } to { opacity: 1; } }
-  }
-  /* Key 12 chosen affirmation is the focal point */
-  #lead-12 > .step:first-child .affirmation { font-size: 34px; line-height: 1.2; margin-bottom: 18px; }
-  @media (max-width: 520px) { #lead-12 > .step:first-child .affirmation { font-size: 30px; } }
-  /* While Key 12 is selected, Key 11's card steps back (still tappable) */
-  .pair:has(.pick[data-lead="12"][aria-pressed="true"]) .pick[data-lead="11"] { opacity: .55; box-shadow: none; }
-  .pair:has(.pick[data-lead="12"][aria-pressed="true"]) .pick[data-lead="11"]:hover,
-  .pair:has(.pick[data-lead="12"][aria-pressed="true"]) .pick[data-lead="11"]:focus-visible { opacity: 1; }
-</style>
+<style>.pair .pick { text-decoration: none; color: inherit; display: block; }</style>
+<script>
+  /* Old links such as /keys/11-12/#12 go straight to that key's own page. */
+  (function () {
+    var h = location.hash.replace('#', '');
+    if (h === '11' || h === '12') location.replace('../' + h + '/');
+  })();
+</script>
 </head>
 <body>
 <main>
@@ -73,183 +27,20 @@
     <div class="tag">Affirmations</div>
   </header>
 
-  <p class="intro">Every card holds a pair. Discover how they meet.</p>
-
   <p class="choose">Keys to explore</p>
   <div class="pair">
-    <button class="pick" data-lead="11" aria-pressed="false">
+    <a class="pick" href="../11/">
       <span class="num">KEY 11</span>
       <span class="line">I honour the dreams that light me up.</span>
-    </button>
-    <button class="pick" data-lead="12" aria-pressed="false">
+    </a>
+    <a class="pick" href="../12/">
       <span class="num">KEY 12</span>
       <span class="line">I choose my words with care and courage.</span>
-    </button>
+    </a>
   </div>
-
-  <!-- Key 11 leads -->
-  <section class="journey" id="lead-11" hidden>
-    <div class="step">
-      <p class="label">The card that chose you</p>
-      <p class="affirmation">I honour the dreams that light me up.</p>
-      <p>This is Key 11, Guiding Dreams. Somewhere in you is a picture of how life could be. It isn&#x27;t a fantasy to grow out of. It&#x27;s a light to steer by.</p>
-    </div>
-    <div class="step">
-      <p class="label">Turn the card around</p>
-      <p class="affirmation">I choose my words with care and courage.</p>
-      <p>Every key has a partner, its other half. Yours is Key 12, Brave Words. A dream stays a dream until it&#x27;s spoken. Key 12 is the voice that gives your vision shape: what to say, when, and to whom.</p>
-    </div>
-    <div class="step">
-      <p class="label">Try this</p>
-      <p class="practice">Close your eyes and picture a dream you hold, in as much colour and detail as you can. Notice where in your body you feel it light up.</p>
-    </div>
-    <div class="step">
-      <p class="label">Sit with it</p>
-      <p class="questions">Which dream came to mind first?<br>What&#x27;s one small step towards it? And when I&#x27;m ready, who could I share it with?</p>
-    </div>
-    <div class="step">
-      <p class="label">Come back to yourself</p>
-      <p>Take one more gentle breath.</p>
-      <p>Feel your feet on the ground and notice how your body feels now.</p>
-      <p>Return to the affirmation and the question you've just explored.</p>
-      <p>What feels different, if anything?</p>
-      <p>Perhaps something has become clearer. Perhaps you've noticed resistance, excitement or a question you hadn't considered before.</p>
-      <p>There's no right response.</p>
-      <p class="questions">What feels true for me now?<br>Is there one small step I genuinely want to take?</p>
-      <p>You don't have to decide anything today.</p>
-      <p>Your own response is what matters.</p>
-    </div>
-  </section>
-
-  <!-- Key 12 leads -->
-  <section class="journey" id="lead-12" hidden>
-    <div class="step">
-      <p class="label">The card that chose you</p>
-      <p class="affirmation">I choose my words with care and courage.</p>
-      <p>This is Key 12, Brave Words. Your words carry weight. Choosing them with care isn&#x27;t holding back; it&#x27;s letting what you say land where it&#x27;s meant to.</p>
-    </div>
-    <div class="rx-next" data-rx-reveals="rx-try" hidden>
-      <button type="button" class="rx-btn" aria-controls="rx-try" aria-expanded="false">Try This</button>
-    </div>
-    <!-- Kept in the source but not shown in this experimental journey: partner explanation (Key 11) -->
-    <div class="step" data-rx-held>
-      <p class="label">Turn the card around</p>
-      <p class="affirmation">I honour the dreams that light me up.</p>
-      <p>Every key has a partner, its other half. Yours is Key 11, Guiding Dreams. Courage needs something worth speaking for. Key 11 is the dream your words are here to serve.</p>
-    </div>
-    <div class="step" id="rx-try" data-rx-stage>
-      <p class="label" tabindex="-1">Try this</p>
-      <p class="practice">Place your fingertips lightly on your throat and hum softly for a breath or two. Feel your voice. Then think of one true thing you&#x27;d like to say.</p>
-    </div>
-    <div class="rx-next" data-rx-reveals="rx-sit" hidden>
-      <button type="button" class="rx-btn" aria-controls="rx-sit" aria-expanded="false">Sit With It</button>
-    </div>
-    <div class="step" id="rx-sit" data-rx-stage>
-      <p class="label" tabindex="-1">Sit with it</p>
-      <p class="questions">What have I been holding back from saying?<br>What truth sits underneath it?</p>
-    </div>
-    <div class="rx-next" data-rx-reveals="rx-back" hidden>
-      <button type="button" class="rx-btn" aria-controls="rx-back" aria-expanded="false">Come Back to Yourself</button>
-    </div>
-    <div class="step" id="rx-back" data-rx-stage>
-      <p class="label" tabindex="-1">Come back to yourself</p>
-      <p>Take one more gentle breath.</p>
-      <p>Feel your feet on the ground and notice how your body feels now.</p>
-      <p>Return to the affirmation and the question you've just explored.</p>
-      <p>What feels different, if anything?</p>
-      <p>Perhaps something has become clearer. Perhaps you've noticed resistance, excitement or a question you hadn't considered before.</p>
-      <p>There's no right response.</p>
-      <p class="questions">What feels true for me now?<br>Is there one small step I genuinely want to take?</p>
-      <p>You don't have to decide anything today.</p>
-      <p>Your own response is what matters.</p>
-    </div>
-  </section>
-
-  <section class="meet" id="rx-meet">
-    <h2>A little more about Phoebe</h2>
-    <p class="meet-lead">Your answers are already within you. I help you hear them more clearly.</p>
-    <p>I'm Phoebe, creator of Radiant Oracle.</p>
-    <p>Sometimes a moment of reflection opens a bigger question. You might recognise a familiar pattern, notice something you'd like to change or feel curious about what comes next.</p>
-    <p>Through PSYCH-K®, Human Design, Astrology and Tarot, I work with women who want to understand themselves more deeply, explore the beliefs shaping their choices and develop greater trust in their own inner knowing.</p>
-    <p>I offer one-to-one sessions and group experiences.</p>
-    <p>If you'd like to explore something privately, you're welcome to send me an enquiry.</p>
-    <div class="links">
-      <a href="https://www.instagram.com/radiant.oracle/">Connect on Instagram</a>
-    </div>
-  </section>
 
   <footer>A kinder you · A brighter tomorrow</footer>
 
 </main>
-<script>
-  (function () {
-    var keys = ['11', '12'];
-    var picks = document.querySelectorAll('.pick');
-    function show(lead, scroll) {
-      picks.forEach(function (btn) {
-        btn.setAttribute('aria-pressed', btn.dataset.lead === lead ? 'true' : 'false');
-      });
-      keys.forEach(function (k) {
-        document.getElementById('lead-' + k).hidden = (k !== lead);
-      });
-      if (scroll) document.getElementById('lead-' + lead).scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-    picks.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        history.replaceState(null, '', '#' + btn.dataset.lead);
-        show(btn.dataset.lead, true);
-      });
-    });
-    var start = location.hash.replace('#', '');
-    if (keys.indexOf(start) !== -1) show(start, false);
-  })();
-</script>
-<script>
-  /* Key 12 progressive reveal (scoped to #lead-12; Key 11 is not touched) */
-  (function () {
-    var sec = document.getElementById('lead-12');
-    if (!sec) return;
-    var held = sec.querySelectorAll('[data-rx-held], [data-rx-stage]');
-    var wraps = sec.querySelectorAll('.rx-next');
-    held.forEach(function (el) { el.hidden = true; });
-    if (wraps.length) wraps[0].hidden = false;
-    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var meet = document.getElementById('rx-meet');
-    var back = document.getElementById('rx-back');
-
-    // "A little more about Phoebe" waits for the final stage while Key 12 is open.
-    function syncMeet() {
-      if (!meet) return;
-      meet.hidden = !sec.hidden && back.hidden;
-    }
-    new MutationObserver(syncMeet).observe(sec, { attributes: true, attributeFilter: ['hidden'] });
-    syncMeet();
-
-    // Bring the new heading to a comfortable reading position: clear of the browser
-    // toolbar, with its first lines visible beneath it.
-    function bringIntoView(el) {
-      var vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
-      var gap = Math.max(80, Math.round(vh * 0.16));
-      var top = el.getBoundingClientRect().top + window.pageYOffset - gap;
-      window.scrollTo({ top: Math.max(0, top), behavior: calm ? 'auto' : 'smooth' });
-    }
-
-    wraps.forEach(function (wrap, n) {
-      var btn = wrap.querySelector('.rx-btn');
-      btn.addEventListener('click', function () {
-        var stage = document.getElementById(wrap.getAttribute('data-rx-reveals'));
-        stage.hidden = false;
-        stage.classList.add('rx-in');
-        btn.setAttribute('aria-expanded', 'true');
-        wrap.hidden = true;
-        if (wraps[n + 1]) wraps[n + 1].hidden = false;
-        syncMeet();
-        var label = stage.querySelector('.label');
-        if (label) label.focus({ preventScroll: true });
-        bringIntoView(stage);
-      });
-    });
-  })();
-</script>
 </body>
 </html>

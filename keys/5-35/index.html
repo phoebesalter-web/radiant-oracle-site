@@ -4,11 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Keys 5 &amp; 35 · Phoebe Affirmations</title>
-<meta name="description" content="I trust the rhythm of my life. My life is an adventure, just as it is. Discover how they meet.">
+<meta name="description" content="Keys 5 and 35 · Phoebe Affirmations.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Lato:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
+<style>.pair .pick { text-decoration: none; color: inherit; display: block; }</style>
+<script>
+  /* Old links such as /keys/5-35/#35 go straight to that key's own page. */
+  (function () {
+    var h = location.hash.replace('#', '');
+    if (h === '5' || h === '35') location.replace('../' + h + '/');
+  })();
+</script>
 </head>
 <body>
 <main>
@@ -19,98 +27,20 @@
     <div class="tag">Affirmations</div>
   </header>
 
-  <p class="intro">Every card holds a pair. Discover how they meet.</p>
-
-  <p class="choose">Which one chose you?</p>
+  <p class="choose">Keys to explore</p>
   <div class="pair">
-    <button class="pick" data-lead="5" aria-pressed="false">
+    <a class="pick" href="../5/">
       <span class="num">KEY 5</span>
       <span class="line">I trust the rhythm of my life.</span>
-    </button>
-    <button class="pick" data-lead="35" aria-pressed="false">
+    </a>
+    <a class="pick" href="../35/">
       <span class="num">KEY 35</span>
       <span class="line">My life is an adventure, just as it is.</span>
-    </button>
+    </a>
   </div>
-
-  <!-- Key 5 leads -->
-  <section class="journey" id="lead-5" hidden>
-    <div class="step">
-      <p class="label">The card that chose you</p>
-      <p class="affirmation">I trust the rhythm of my life.</p>
-      <p>This is Key 5, Natural Rhythm. Life moves in seasons, not straight lines. What feels like waiting is often things quietly ripening.</p>
-    </div>
-    <div class="step">
-      <p class="label">Turn the card around</p>
-      <p class="affirmation">My life is an adventure, just as it is.</p>
-      <p>Every key has a partner, its other half. Yours is Key 35, Everyday Wonder, which finds the richness in each moment along the way.</p>
-    </div>
-    <div class="step">
-      <p class="label">Try this</p>
-      <p class="practice">Place a hand on your chest and feel your heartbeat or breath for a few moments. Let it set the pace. There&#x27;s nowhere to rush to right now.</p>
-    </div>
-    <div class="step">
-      <p class="label">Sit with it</p>
-      <p class="questions">Where am I pushing, instead of pausing to see what comes to me?<br>What might show up if I waited a moment before acting?</p>
-    </div>
-  </section>
-
-  <!-- Key 35 leads -->
-  <section class="journey" id="lead-35" hidden>
-    <div class="step">
-      <p class="label">The card that chose you</p>
-      <p class="affirmation">My life is an adventure, just as it is.</p>
-      <p>This is Key 35, Everyday Wonder. Adventure isn&#x27;t always somewhere new. It&#x27;s meeting your own life with fresh eyes and noticing what&#x27;s already here.</p>
-    </div>
-    <div class="step">
-      <p class="label">Turn the card around</p>
-      <p class="affirmation">I trust the rhythm of my life.</p>
-      <p>Every key has a partner, its other half. Yours is Key 5, Natural Rhythm, which lets the adventure unfold in its own time.</p>
-    </div>
-    <div class="step">
-      <p class="label">Try this</p>
-      <p class="practice">Look around you as if you&#x27;ve just arrived somewhere new for the very first time. Find one thing you&#x27;ve never really noticed before.</p>
-    </div>
-    <div class="step">
-      <p class="label">Sit with it</p>
-      <p class="questions">What in my life right now is quietly remarkable?<br>What would change if I saw it that way?</p>
-    </div>
-  </section>
-
-  <section class="meet">
-    <h2>If this was hard to reach</h2>
-    <p>Some shifts come more easily with someone beside you. I'm Phoebe, of Radiant Oracle: a PSYCH-K® coach, Human Design coach, astrologer and tarot coach, and a long-time explorer of the Gene Keys. I work one to one and in groups, helping you change the beliefs that hold you back and read your own life more clearly.</p>
-    <p>Follow along on Instagram for more practices, or message me there to see how I can help.</p>
-    <div class="links">
-      <a href="https://www.instagram.com/radiant.oracle/">Instagram</a>
-    </div>
-  </section>
 
   <footer>A kinder you · A brighter tomorrow</footer>
 
 </main>
-<script>
-  (function () {
-    var keys = ['5', '35'];
-    var picks = document.querySelectorAll('.pick');
-    function show(lead, scroll) {
-      picks.forEach(function (btn) {
-        btn.setAttribute('aria-pressed', btn.dataset.lead === lead ? 'true' : 'false');
-      });
-      keys.forEach(function (k) {
-        document.getElementById('lead-' + k).hidden = (k !== lead);
-      });
-      if (scroll) document.getElementById('lead-' + lead).scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-    picks.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        history.replaceState(null, '', '#' + btn.dataset.lead);
-        show(btn.dataset.lead, true);
-      });
-    });
-    var start = location.hash.replace('#', '');
-    if (keys.indexOf(start) !== -1) show(start, false);
-  })();
-</script>
 </body>
 </html>

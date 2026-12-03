@@ -1,0 +1,41 @@
+/* Four-stage progressive reveal, shared by every Key page.
+   Without JavaScript the whole journey is simply shown. */
+(function () {
+  var journey = document.getElementById('journey');
+  if (!journey) return;
+  var stages = journey.querySelectorAll('[data-rx-stage]');
+  var wraps = journey.querySelectorAll('.rx-next');
+  var meet = document.getElementById('rx-meet');
+  var last = document.getElementById('rx-back');
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  stages.forEach(function (el) { el.hidden = true; });
+  if (meet) meet.hidden = true;
+  wraps.forEach(function (w) { w.hidden = true; });
+  if (wraps.length) wraps[0].hidden = false;
+
+  // Bring the new heading to a comfortable reading position: clear of the browser
+  // toolbar, with its first lines visible beneath it.
+  function bringIntoView(el) {
+    var vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
+    var gap = Math.max(80, Math.round(vh * 0.16));
+    var top = el.getBoundingClientRect().top + window.pageYOffset - gap;
+    window.scrollTo({ top: Math.max(0, top), behavior: calm ? 'auto' : 'smooth' });
+  }
+
+  wraps.forEach(function (wrap, n) {
+    var btn = wrap.querySelector('.rx-btn');
+    btn.addEventListener('click', function () {
+      var stage = document.getElementById(wrap.getAttribute('data-rx-reveals'));
+      stage.hidden = false;
+      stage.classList.add('rx-in');
+      btn.setAttribute('aria-expanded', 'true');
+      wrap.hidden = true;
+      if (wraps[n + 1]) wraps[n + 1].hidden = false;
+      if (stage === last && meet) { meet.hidden = false; meet.classList.add('rx-in'); }
+      var label = stage.querySelector('.label');
+      if (label) label.focus({ preventScroll: true });
+      bringIntoView(stage);
+    });
+  });
+})();

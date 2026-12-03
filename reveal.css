@@ -1,0 +1,25 @@
+/* Four-stage progressive reveal, shared by every Key page. */
+.rx .rx-next { margin: 26px 0 4px; text-align: center; }
+.rx .rx-btn {
+  font: inherit; font-weight: 700; font-size: 17px; letter-spacing: .02em;
+  min-height: 52px; width: 100%; max-width: 360px; padding: 14px 24px;
+  color: var(--key-deep, var(--gold-text));
+  background: color-mix(in srgb, var(--key, var(--gold-soft)) 22%, var(--paper));
+  border: 2px solid var(--key, var(--gold));
+  border-radius: 999px; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.rx .rx-btn:hover { background: color-mix(in srgb, var(--key, var(--gold-soft)) 38%, var(--paper)); }
+.rx .rx-btn:focus-visible,
+.rx .label:focus-visible { outline: 3px solid var(--key-deep, var(--gold-text)); outline-offset: 3px; }
+.rx .label:focus { outline: none; }
+.rx .rx-next[hidden], .rx .step[hidden], .meet[hidden] { display: none; }
+/* Revealed stages are separated by the same fine line as before */
+.rx .step[data-rx-stage] { margin-top: 30px; padding-top: 30px; border-top: 1px solid var(--gold-soft); }
+/* The chosen affirmation is the focal point */
+.rx > .step:first-child .affirmation { font-size: 34px; line-height: 1.2; margin-bottom: 18px; }
+@media (max-width: 520px) { .rx > .step:first-child .affirmation { font-size: 30px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .rx-in { animation: rxFade .5s ease both; }
+  @keyframes rxFade { from { opacity: 0; } to { opacity: 1; } }
+}

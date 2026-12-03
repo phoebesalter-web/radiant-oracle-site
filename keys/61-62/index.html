@@ -4,11 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Keys 61 &amp; 62 · Phoebe Affirmations</title>
-<meta name="description" content="I am inspired by the mystery of life. I say what I mean, with love. Discover how they meet.">
+<meta name="description" content="Keys 61 and 62 · Phoebe Affirmations.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Lato:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
+<style>.pair .pick { text-decoration: none; color: inherit; display: block; }</style>
+<script>
+  /* Old links such as /keys/61-62/#62 go straight to that key's own page. */
+  (function () {
+    var h = location.hash.replace('#', '');
+    if (h === '61' || h === '62') location.replace('../' + h + '/');
+  })();
+</script>
 </head>
 <body>
 <main>
@@ -19,98 +27,20 @@
     <div class="tag">Affirmations</div>
   </header>
 
-  <p class="intro">Every card holds a pair. Discover how they meet.</p>
-
-  <p class="choose">Which one chose you?</p>
+  <p class="choose">Keys to explore</p>
   <div class="pair">
-    <button class="pick" data-lead="61" aria-pressed="false">
+    <a class="pick" href="../61/">
       <span class="num">KEY 61</span>
       <span class="line">I am inspired by the mystery of life.</span>
-    </button>
-    <button class="pick" data-lead="62" aria-pressed="false">
+    </a>
+    <a class="pick" href="../62/">
       <span class="num">KEY 62</span>
       <span class="line">I say what I mean, with love.</span>
-    </button>
+    </a>
   </div>
-
-  <!-- Key 61 leads -->
-  <section class="journey" id="lead-61" hidden>
-    <div class="step">
-      <p class="label">The card that chose you</p>
-      <p class="affirmation">I am inspired by the mystery of life.</p>
-      <p>This is Key 61, Wonder. Wonder opens you to ideas and insights that come from beyond the thinking mind, and life is full of things to wonder at.</p>
-    </div>
-    <div class="step">
-      <p class="label">Turn the card around</p>
-      <p class="affirmation">I say what I mean, with love.</p>
-      <p>Every key has a partner, its other half. Yours is Key 62, Clear Kindness, which helps you put your inspiration into words.</p>
-    </div>
-    <div class="step">
-      <p class="label">Try this</p>
-      <p class="practice">Look up at the sky, or out of a window, and let your gaze rest on the furthest thing you can see. Breathe slowly, and let a sense of wonder in.</p>
-    </div>
-    <div class="step">
-      <p class="label">Sit with it</p>
-      <p class="questions">What in life fills me with wonder?</p>
-    </div>
-  </section>
-
-  <!-- Key 62 leads -->
-  <section class="journey" id="lead-62" hidden>
-    <div class="step">
-      <p class="label">The card that chose you</p>
-      <p class="affirmation">I say what I mean, with love.</p>
-      <p>This is Key 62, Clear Kindness. Clear words are a kindness. When you say exactly what you mean, gently, people know where they stand.</p>
-    </div>
-    <div class="step">
-      <p class="label">Turn the card around</p>
-      <p class="affirmation">I am inspired by the mystery of life.</p>
-      <p>Every key has a partner, its other half. Yours is Key 61, Wonder, which gives your words a deeper source.</p>
-    </div>
-    <div class="step">
-      <p class="label">Try this</p>
-      <p class="practice">Think of something you&#x27;d like to say to someone. Shape it into one clear, kind sentence. Place a hand on your heart and say it softly to yourself.</p>
-    </div>
-    <div class="step">
-      <p class="label">Sit with it</p>
-      <p class="questions">What would I love to say clearly and kindly?</p>
-    </div>
-  </section>
-
-  <section class="meet">
-    <h2>If this was hard to reach</h2>
-    <p>Some shifts come more easily with someone beside you. I'm Phoebe, of Radiant Oracle: a PSYCH-K® coach, Human Design coach, astrologer and tarot coach, and a long-time explorer of the Gene Keys. I work one to one and in groups, helping you change the beliefs that hold you back and read your own life more clearly.</p>
-    <p>Follow along on Instagram for more practices, or message me there to see how I can help.</p>
-    <div class="links">
-      <a href="https://www.instagram.com/radiant.oracle/">Instagram</a>
-    </div>
-  </section>
 
   <footer>A kinder you · A brighter tomorrow</footer>
 
 </main>
-<script>
-  (function () {
-    var keys = ['61', '62'];
-    var picks = document.querySelectorAll('.pick');
-    function show(lead, scroll) {
-      picks.forEach(function (btn) {
-        btn.setAttribute('aria-pressed', btn.dataset.lead === lead ? 'true' : 'false');
-      });
-      keys.forEach(function (k) {
-        document.getElementById('lead-' + k).hidden = (k !== lead);
-      });
-      if (scroll) document.getElementById('lead-' + lead).scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-    picks.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        history.replaceState(null, '', '#' + btn.dataset.lead);
-        show(btn.dataset.lead, true);
-      });
-    });
-    var start = location.hash.replace('#', '');
-    if (keys.indexOf(start) !== -1) show(start, false);
-  })();
-</script>
 </body>
 </html>

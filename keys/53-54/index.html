@@ -4,11 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Keys 53 &amp; 54 · Phoebe Affirmations</title>
-<meta name="description" content="I trust what has already begun in me. I rise, and I lift others with me. Discover how they meet.">
+<meta name="description" content="Keys 53 and 54 · Phoebe Affirmations.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Lato:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
+<style>.pair .pick { text-decoration: none; color: inherit; display: block; }</style>
+<script>
+  /* Old links such as /keys/53-54/#54 go straight to that key's own page. */
+  (function () {
+    var h = location.hash.replace('#', '');
+    if (h === '53' || h === '54') location.replace('../' + h + '/');
+  })();
+</script>
 </head>
 <body>
 <main>
@@ -19,98 +27,20 @@
     <div class="tag">Affirmations</div>
   </header>
 
-  <p class="intro">Every card holds a pair. Discover how they meet.</p>
-
-  <p class="choose">Which one chose you?</p>
+  <p class="choose">Keys to explore</p>
   <div class="pair">
-    <button class="pick" data-lead="53" aria-pressed="false">
+    <a class="pick" href="../53/">
       <span class="num">KEY 53</span>
       <span class="line">I trust what has already begun in me.</span>
-    </button>
-    <button class="pick" data-lead="54" aria-pressed="false">
+    </a>
+    <a class="pick" href="../54/">
       <span class="num">KEY 54</span>
       <span class="line">I rise, and I lift others with me.</span>
-    </button>
+    </a>
   </div>
-
-  <!-- Key 53 leads -->
-  <section class="journey" id="lead-53" hidden>
-    <div class="step">
-      <p class="label">The card that chose you</p>
-      <p class="affirmation">I trust what has already begun in me.</p>
-      <p>This is Key 53, What&#x27;s Already Begun. Something in you is already moving. Before the mind decides, the body often knows where it&#x27;s being drawn. Trusting that pull, rather than hesitating, lets new beginnings unfold naturally.</p>
-    </div>
-    <div class="step">
-      <p class="label">Turn the card around</p>
-      <p class="affirmation">I rise, and I lift others with me.</p>
-      <p>Every key has a partner, its other half. Yours is Key 54, Rising Together: the upward energy that grows from what&#x27;s already begun.</p>
-    </div>
-    <div class="step">
-      <p class="label">Try this</p>
-      <p class="practice">Sit back and let your body relax completely, as if you&#x27;re a passenger rather than the driver. Breathe slowly. Notice which way you feel gently pulled: towards a person, a place, an idea or a next step.</p>
-    </div>
-    <div class="step">
-      <p class="label">Sit with it</p>
-      <p class="questions">What has already begun in me?<br>Where would I go if I let my body lead?</p>
-    </div>
-  </section>
-
-  <!-- Key 54 leads -->
-  <section class="journey" id="lead-54" hidden>
-    <div class="step">
-      <p class="label">The card that chose you</p>
-      <p class="affirmation">I rise, and I lift others with me.</p>
-      <p>This is Key 54, Rising Together. There&#x27;s a drive in you to grow and reach for more. When it rises from what&#x27;s already moving in you, ambition becomes aspiration, and it naturally lifts the people around you.</p>
-    </div>
-    <div class="step">
-      <p class="label">Turn the card around</p>
-      <p class="affirmation">I trust what has already begun in me.</p>
-      <p>Every key has a partner, its other half. Yours is Key 53, What&#x27;s Already Begun: the momentum already moving in you, ready to carry you upward.</p>
-    </div>
-    <div class="step">
-      <p class="label">Try this</p>
-      <p class="practice">Stand up and slowly raise your arms above your head as you breathe in. Feel yourself lengthen. As you lower them, imagine reaching a hand to someone beside you.</p>
-    </div>
-    <div class="step">
-      <p class="label">Sit with it</p>
-      <p class="questions">What am I rising towards?<br>Who could I bring with me?</p>
-    </div>
-  </section>
-
-  <section class="meet">
-    <h2>If this was hard to reach</h2>
-    <p>Some shifts come more easily with someone beside you. I'm Phoebe, of Radiant Oracle: a PSYCH-K® coach, Human Design coach, astrologer and tarot coach, and a long-time explorer of the Gene Keys. I work one to one and in groups, helping you change the beliefs that hold you back and read your own life more clearly.</p>
-    <p>Follow along on Instagram for more practices, or message me there to see how I can help.</p>
-    <div class="links">
-      <a href="https://www.instagram.com/radiant.oracle/">Instagram</a>
-    </div>
-  </section>
 
   <footer>A kinder you · A brighter tomorrow</footer>
 
 </main>
-<script>
-  (function () {
-    var keys = ['53', '54'];
-    var picks = document.querySelectorAll('.pick');
-    function show(lead, scroll) {
-      picks.forEach(function (btn) {
-        btn.setAttribute('aria-pressed', btn.dataset.lead === lead ? 'true' : 'false');
-      });
-      keys.forEach(function (k) {
-        document.getElementById('lead-' + k).hidden = (k !== lead);
-      });
-      if (scroll) document.getElementById('lead-' + lead).scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-    picks.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        history.replaceState(null, '', '#' + btn.dataset.lead);
-        show(btn.dataset.lead, true);
-      });
-    });
-    var start = location.hash.replace('#', '');
-    if (keys.indexOf(start) !== -1) show(start, false);
-  })();
-</script>
 </body>
 </html>

@@ -4,11 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Keys 6 &amp; 36 · Phoebe Affirmations</title>
-<meta name="description" content="I soften and stay true to myself. My heart stays open, whatever life brings. Discover how they meet.">
+<meta name="description" content="Keys 6 and 36 · Phoebe Affirmations.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Lato:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
+<style>.pair .pick { text-decoration: none; color: inherit; display: block; }</style>
+<script>
+  /* Old links such as /keys/6-36/#36 go straight to that key's own page. */
+  (function () {
+    var h = location.hash.replace('#', '');
+    if (h === '6' || h === '36') location.replace('../' + h + '/');
+  })();
+</script>
 </head>
 <body>
 <main>
@@ -19,98 +27,20 @@
     <div class="tag">Affirmations</div>
   </header>
 
-  <p class="intro">Every card holds a pair. Discover how they meet.</p>
-
-  <p class="choose">Which one chose you?</p>
+  <p class="choose">Keys to explore</p>
   <div class="pair">
-    <button class="pick" data-lead="6" aria-pressed="false">
+    <a class="pick" href="../6/">
       <span class="num">KEY 6</span>
       <span class="line">I soften and stay true to myself.</span>
-    </button>
-    <button class="pick" data-lead="36" aria-pressed="false">
+    </a>
+    <a class="pick" href="../36/">
       <span class="num">KEY 36</span>
       <span class="line">My heart stays open, whatever life brings.</span>
-    </button>
+    </a>
   </div>
-
-  <!-- Key 6 leads -->
-  <section class="journey" id="lead-6" hidden>
-    <div class="step">
-      <p class="label">The card that chose you</p>
-      <p class="affirmation">I soften and stay true to myself.</p>
-      <p>This is Key 6, Soft Strength. Softening isn&#x27;t giving in. It&#x27;s choosing warmth over winning, while still knowing where you stand.</p>
-    </div>
-    <div class="step">
-      <p class="label">Turn the card around</p>
-      <p class="affirmation">My heart stays open, whatever life brings.</p>
-      <p>Every key has a partner, its other half. Yours is Key 36, Open Heart: the open heart that makes softening possible.</p>
-    </div>
-    <div class="step">
-      <p class="label">Try this</p>
-      <p class="practice">Notice where you&#x27;re holding tension: jaw, shoulders, hands. Breathe into that place and let it soften by just ten percent. Notice that you&#x27;re still you.</p>
-    </div>
-    <div class="step">
-      <p class="label">Sit with it</p>
-      <p class="questions">Where am I bracing for a fight?<br>What might happen if I softened, just a little?</p>
-    </div>
-  </section>
-
-  <!-- Key 36 leads -->
-  <section class="journey" id="lead-36" hidden>
-    <div class="step">
-      <p class="label">The card that chose you</p>
-      <p class="affirmation">My heart stays open, whatever life brings.</p>
-      <p>This is Key 36, Open Heart. Hard times can make us close up to protect ourselves. Staying open is a quiet kind of courage, and it lets life keep reaching you.</p>
-    </div>
-    <div class="step">
-      <p class="label">Turn the card around</p>
-      <p class="affirmation">I soften and stay true to myself.</p>
-      <p>Every key has a partner, its other half. Yours is Key 6, Soft Strength, which shows you can stay open and still hold your ground.</p>
-    </div>
-    <div class="step">
-      <p class="label">Try this</p>
-      <p class="practice">Place a hand on your heart and breathe gently into it. Imagine it softening and widening a little with each breath, like a door easing open.</p>
-    </div>
-    <div class="step">
-      <p class="label">Sit with it</p>
-      <p class="questions">What has made me want to close up lately?<br>What would help my heart feel safe enough to stay open?</p>
-    </div>
-  </section>
-
-  <section class="meet">
-    <h2>If this was hard to reach</h2>
-    <p>Some shifts come more easily with someone beside you. I'm Phoebe, of Radiant Oracle: a PSYCH-K® coach, Human Design coach, astrologer and tarot coach, and a long-time explorer of the Gene Keys. I work one to one and in groups, helping you change the beliefs that hold you back and read your own life more clearly.</p>
-    <p>Follow along on Instagram for more practices, or message me there to see how I can help.</p>
-    <div class="links">
-      <a href="https://www.instagram.com/radiant.oracle/">Instagram</a>
-    </div>
-  </section>
 
   <footer>A kinder you · A brighter tomorrow</footer>
 
 </main>
-<script>
-  (function () {
-    var keys = ['6', '36'];
-    var picks = document.querySelectorAll('.pick');
-    function show(lead, scroll) {
-      picks.forEach(function (btn) {
-        btn.setAttribute('aria-pressed', btn.dataset.lead === lead ? 'true' : 'false');
-      });
-      keys.forEach(function (k) {
-        document.getElementById('lead-' + k).hidden = (k !== lead);
-      });
-      if (scroll) document.getElementById('lead-' + lead).scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-    picks.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        history.replaceState(null, '', '#' + btn.dataset.lead);
-        show(btn.dataset.lead, true);
-      });
-    });
-    var start = location.hash.replace('#', '');
-    if (keys.indexOf(start) !== -1) show(start, false);
-  })();
-</script>
 </body>
 </html>

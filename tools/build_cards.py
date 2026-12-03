@@ -886,15 +886,12 @@ CARDS = [
 
 e = html.escape
 
-# Cards using the new wording. Add more card ids here as each is approved.
-NEW_WORDING = {"11-12"}
-CHOOSE_HEADING = "Keys to explore"
+import json, re
 
-def card_id(card):
-    return f'{card["a"]}-{card["b"]}'
-
-COME_BACK = """    <div class="step">
-      <p class="label">Come back to yourself</p>
+# ---------------------------------------------------------------------------
+# Shared wording (unchanged content, defined once)
+# ---------------------------------------------------------------------------
+COME_BACK = """      <p class="label" tabindex="-1">Come back to yourself</p>
       <p>Take one more gentle breath.</p>
       <p>Feel your feet on the ground and notice how your body feels now.</p>
       <p>Return to the affirmation and the question you've just explored.</p>
@@ -904,20 +901,9 @@ COME_BACK = """    <div class="step">
       <p class="questions">What feels true for me now?<br>Is there one small step I genuinely want to take?</p>
       <p>You don't have to decide anything today.</p>
       <p>Your own response is what matters.</p>
-    </div>
 """
 
-OLD_MEET = """  <section class="meet">
-    <h2>If this was hard to reach</h2>
-    <p>Some shifts come more easily with someone beside you. I'm Phoebe, of Radiant Oracle: a PSYCH-K® coach, Human Design coach, astrologer and tarot coach, and a long-time explorer of the Gene Keys. I work one to one and in groups, helping you change the beliefs that hold you back and read your own life more clearly.</p>
-    <p>Follow along on Instagram for more practices, or message me there to see how I can help.</p>
-    <div class="links">
-      <a href="https://www.instagram.com/radiant.oracle/">Instagram</a>
-    </div>
-  </section>
-"""
-
-NEW_MEET = """  <section class="meet">
+MEET = """  <section class="meet" id="rx-meet">
     <h2>A little more about Phoebe</h2>
     <p class="meet-lead">Your answers are already within you. I help you hear them more clearly.</p>
     <p>I'm Phoebe, creator of Radiant Oracle.</p>
@@ -931,48 +917,53 @@ NEW_MEET = """  <section class="meet">
   </section>
 """
 
-def journey(card, lead, other):
-    L = card["lead"][lead]
-    q = "<br>".join(e(x) for x in L["q"])
-    practice = ""
-    if L.get("try"):
-        practice = f'''    <div class="step">
-      <p class="label">Try this</p>
-      <p class="practice">{e(L["try"])}</p>
-    </div>
-'''
-    return f'''  <!-- Key {lead} leads -->
-  <section class="journey" id="lead-{lead}" hidden>
-    <div class="step">
-      <p class="label">The card that chose you</p>
-      <p class="affirmation">{e(card["aff"][lead])}</p>
-      <p>{e(L["intro"])}</p>
-    </div>
-    <div class="step">
-      <p class="label">Turn the card around</p>
-      <p class="affirmation">{e(card["aff"][other])}</p>
-      <p>{e(L["partner"])}</p>
-    </div>
-{practice}    <div class="step">
-      <p class="label">Sit with it</p>
-      <p class="questions">{q}</p>
-    </div>
-{COME_BACK if card_id(card) in NEW_WORDING else ""}  </section>
-'''
+FONTS = """<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Lato:wght@400;700&display=swap" rel="stylesheet">"""
 
+BRAND = """  <header class="brand">
+    <div class="star">✦</div>
+    <p class="name">Phoebe</p>
+    <div class="tag">Affirmations</div>
+  </header>"""
+
+# Individual key colours (main colour, deep colour for text). Keys not listed use the cream default.
 THEMES = {
-  # key: (main colour, deep colour for text)
   "11": ("#c9b6e4", "#5e4a86"),   # Guiding Dreams: twilight lavender
   "12": ("#a9d2e6", "#2f6683"),   # Brave Words: clear throat blue
 }
 
-def theme_css(a, b):
+# ---------------------------------------------------------------------------
+# Flatten the 32 pairs into 64 individual keys (same data, nothing copied by hand)
+# ---------------------------------------------------------------------------
+def key_name(card, k):
+    m = re.match(r"This is Key %s, ([^.]+)\." % k, card["lead"][k]["intro"])
+    assert m, "cannot read the key name for Key " + k
+    return m.group(1)
+
+KEYS = []
+for c in CARDS:
+    for k, other in ((c["a"], c["b"]), (c["b"], c["a"])):
+        L = c["lead"][k]
+        KEYS.append({
+            "k": k, "name": key_name(c, k), "aff": c["aff"][k],
+            "intro": L["intro"], "try": L["try"], "q": L["q"],
+            "partner_text": L["partner"],     # kept in the data, not shown in the standalone journeys
+            "pair": c, "other": other,
+        })
+KEYS.sort(key=lambda x: int(x["k"]))
+assert [x["k"] for x in KEYS] == [str(i) for i in range(1, 65)], "all 64 keys must be present exactly once"
+
+def theme_css(key):
+    c = key["pair"]; a, b, k = c["a"], c["b"], key["k"]
     if a not in THEMES or b not in THEMES:
         return ""
     (ca, da), (cb, db) = THEMES[a], THEMES[b]
+    own, other = ("var(--ka)", "var(--kb)") if k == a else ("var(--kb)", "var(--ka)")
+    own_deep = "var(--ka-deep)" if k == a else "var(--kb-deep)"
     return f"""
 <style>
-  :root {{ --ka: {ca}; --ka-deep: {da}; --kb: {cb}; --kb-deep: {db}; }}
+  :root {{ --ka: {ca}; --ka-deep: {da}; --kb: {cb}; --kb-deep: {db}; --key: {own}; --key-deep: {own_deep}; }}
   body {{
     background-image:
       radial-gradient(ellipse at 0% 0%, var(--ka) 0%, transparent 55%),
@@ -984,113 +975,131 @@ def theme_css(a, b):
     background-repeat: no-repeat;
     min-height: 100vh;
   }}
-  .pick[data-lead="{a}"] {{ border-color: var(--ka); background: color-mix(in srgb, var(--ka) 14%, var(--paper)); }}
-  .pick[data-lead="{b}"] {{ border-color: var(--kb); background: color-mix(in srgb, var(--kb) 14%, var(--paper)); }}
-  .pick[data-lead="{a}"] .num {{ color: var(--ka-deep); }}
-  .pick[data-lead="{b}"] .num {{ color: var(--kb-deep); }}
-  .pick[data-lead="{a}"][aria-pressed="true"] {{ box-shadow: 0 0 0 2px var(--ka), 0 10px 30px color-mix(in srgb, var(--ka) 45%, transparent); }}
-  .pick[data-lead="{b}"][aria-pressed="true"] {{ box-shadow: 0 0 0 2px var(--kb), 0 10px 30px color-mix(in srgb, var(--kb) 45%, transparent); }}
-  #lead-{a} {{ border-color: var(--ka); background: linear-gradient(180deg, color-mix(in srgb, var(--ka) 16%, var(--paper)) 0%, var(--paper) 45%, color-mix(in srgb, var(--kb) 16%, var(--paper)) 100%); }}
-  #lead-{b} {{ border-color: var(--kb); background: linear-gradient(180deg, color-mix(in srgb, var(--kb) 16%, var(--paper)) 0%, var(--paper) 45%, color-mix(in srgb, var(--ka) 16%, var(--paper)) 100%); }}
-  #lead-{a} .step:first-child .label {{ color: var(--ka-deep); }}
-  #lead-{a} .step:nth-child(2) .label {{ color: var(--kb-deep); }}
-  #lead-{b} .step:first-child .label {{ color: var(--kb-deep); }}
-  #lead-{b} .step:nth-child(2) .label {{ color: var(--ka-deep); }}
-  #lead-{a} .step + .step, #lead-{b} .step + .step {{ border-top-color: color-mix(in srgb, var(--ka) 50%, var(--kb)); }}
+  .journey {{ border-color: {own}; background: linear-gradient(180deg, color-mix(in srgb, {own} 16%, var(--paper)) 0%, var(--paper) 45%, color-mix(in srgb, {other} 16%, var(--paper)) 100%); }}
 </style>"""
 
-def page(card):
+def key_page(key):
+    k = key["k"]
+    q = "<br>".join(e(x) for x in key["q"])
+    desc = e(key["aff"] + " Key " + k + ", " + key["name"] + ".")
+    return f'''<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Key {k} · {e(key["name"])} · Phoebe Affirmations</title>
+<meta name="description" content="{desc}">
+{FONTS}
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../reveal.css">{theme_css(key)}
+</head>
+<body>
+<main>
+
+{BRAND}
+
+  <section class="journey rx" id="journey" aria-label="Key {k}, {e(key["name"])}">
+    <div class="step">
+      <p class="label">The card that chose you</p>
+      <p class="affirmation">{e(key["aff"])}</p>
+      <p>{e(key["intro"])}</p>
+    </div>
+    <div class="rx-next" data-rx-reveals="rx-try" hidden>
+      <button type="button" class="rx-btn" aria-controls="rx-try" aria-expanded="false">Try This</button>
+    </div>
+    <div class="step" id="rx-try" data-rx-stage>
+      <p class="label" tabindex="-1">Try this</p>
+      <p class="practice">{e(key["try"])}</p>
+    </div>
+    <div class="rx-next" data-rx-reveals="rx-sit" hidden>
+      <button type="button" class="rx-btn" aria-controls="rx-sit" aria-expanded="false">Sit With It</button>
+    </div>
+    <div class="step" id="rx-sit" data-rx-stage>
+      <p class="label" tabindex="-1">Sit with it</p>
+      <p class="questions">{q}</p>
+    </div>
+    <div class="rx-next" data-rx-reveals="rx-back" hidden>
+      <button type="button" class="rx-btn" aria-controls="rx-back" aria-expanded="false">Come Back to Yourself</button>
+    </div>
+    <div class="step" id="rx-back" data-rx-stage>
+{COME_BACK}    </div>
+  </section>
+
+{MEET}
+  <footer>A kinder you · A brighter tomorrow</footer>
+
+</main>
+<script src="../../reveal.js"></script>
+</body>
+</html>
+'''
+
+def pair_page(card):
+    """The old paired address. It forwards #11 / #12 style links to the standalone key pages."""
     a, b = card["a"], card["b"]
-    desc = e(card["aff"][a] + " " + card["aff"][b] + " Discover how they meet.")
+    links = "\n".join(
+        f'''    <a class="pick" href="../{k}/">
+      <span class="num">KEY {k}</span>
+      <span class="line">{e(card["aff"][k])}</span>
+    </a>''' for k in (a, b))
     return f'''<!doctype html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Keys {a} &amp; {b} · Phoebe Affirmations</title>
-<meta name="description" content="{desc}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Lato:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../style.css">{theme_css(a, b)}
+<meta name="description" content="Keys {a} and {b} · Phoebe Affirmations.">
+{FONTS}
+<link rel="stylesheet" href="../../style.css">
+<style>.pair .pick {{ text-decoration: none; color: inherit; display: block; }}</style>
+<script>
+  /* Old links such as /keys/{a}-{b}/#{b} go straight to that key's own page. */
+  (function () {{
+    var h = location.hash.replace('#', '');
+    if (h === '{a}' || h === '{b}') location.replace('../' + h + '/');
+  }})();
+</script>
 </head>
 <body>
 <main>
 
-  <header class="brand">
-    <div class="star">✦</div>
-    <p class="name">Phoebe</p>
-    <div class="tag">Affirmations</div>
-  </header>
+{BRAND}
 
-  <p class="intro">Every card holds a pair. Discover how they meet.</p>
-
-  <p class="choose">{CHOOSE_HEADING if card_id(card) in NEW_WORDING else "Which one chose you?"}</p>
+  <p class="choose">Keys to explore</p>
   <div class="pair">
-    <button class="pick" data-lead="{a}" aria-pressed="false">
-      <span class="num">KEY {a}</span>
-      <span class="line">{e(card["aff"][a])}</span>
-    </button>
-    <button class="pick" data-lead="{b}" aria-pressed="false">
-      <span class="num">KEY {b}</span>
-      <span class="line">{e(card["aff"][b])}</span>
-    </button>
+{links}
   </div>
 
-{journey(card, a, b)}
-{journey(card, b, a)}
-{NEW_MEET if card_id(card) in NEW_WORDING else OLD_MEET}
   <footer>A kinder you · A brighter tomorrow</footer>
 
 </main>
-<script>
-  (function () {{
-    var keys = ['{a}', '{b}'];
-    var picks = document.querySelectorAll('.pick');
-    function show(lead, scroll) {{
-      picks.forEach(function (btn) {{
-        btn.setAttribute('aria-pressed', btn.dataset.lead === lead ? 'true' : 'false');
-      }});
-      keys.forEach(function (k) {{
-        document.getElementById('lead-' + k).hidden = (k !== lead);
-      }});
-      if (scroll) document.getElementById('lead-' + lead).scrollIntoView({{ behavior: 'smooth', block: 'start' }});
-    }}
-    picks.forEach(function (btn) {{
-      btn.addEventListener('click', function () {{
-        history.replaceState(null, '', '#' + btn.dataset.lead);
-        show(btn.dataset.lead, true);
-      }});
-    }});
-    var start = location.hash.replace('#', '');
-    if (keys.indexOf(start) !== -1) show(start, false);
-  }})();
-</script>
 </body>
 </html>
 '''
 
-import json, re
+# ---------------------------------------------------------------------------
+# Write everything
+# ---------------------------------------------------------------------------
+def write(path, text):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w") as f:
+        f.write(text)
 
-CARDS.sort(key=lambda c: int(c["a"]))
+for key in KEYS:
+    write(os.path.join(ROOT, "keys", key["k"], "index.html"), key_page(key))
+for c in sorted(CARDS, key=lambda c: int(c["a"])):
+    write(os.path.join(ROOT, "keys", f'{c["a"]}-{c["b"]}', "index.html"), pair_page(c))
+print("wrote", len(KEYS), "key pages and", len(CARDS), "pair forwarding pages")
 
-for c in CARDS:
-    d = os.path.join(ROOT, "keys", f'{c["a"]}-{c["b"]}')
-    os.makedirs(d, exist_ok=True)
-    with open(os.path.join(d, "index.html"), "w") as f:
-        f.write(page(c))
-    print("wrote", d)
-
-# Home page card list (between markers)
+# Home page key list (between markers)
 items = "\n".join(
-    f'      <p><a href="keys/{c["a"]}-{c["b"]}/">Keys {c["a"]} &amp; {c["b"]} · {e(c["aff"][c["a"]].rstrip("."))}</a></p>'
-    for c in CARDS)
+    f'      <p><a href="keys/{x["k"]}/">Key {x["k"]} · {e(x["aff"].rstrip("."))}</a></p>' for x in KEYS)
 hp = os.path.join(ROOT, "index.html")
 s = open(hp).read()
 s = re.sub(r"<!-- cards:start -->.*?<!-- cards:end -->", lambda m: "<!-- cards:start -->\n" + items + "\n      <!-- cards:end -->", s, flags=re.S)
 open(hp, "w").write(s)
 
-# Draw page data
-deck = [{"a": c["a"], "b": c["b"], "aff": c["aff"]} for c in CARDS]
+# Draw page data: 64 individual keys
+deck = [{"k": x["k"], "name": x["name"], "aff": x["aff"]} for x in KEYS]
 open(os.path.join(ROOT, "draw", "deck.js"), "w").write("window.DECK = " + json.dumps(deck, ensure_ascii=False, indent=1) + ";\n")
-print("deck:", len(deck), "cards")
+print("deck:", len(deck), "keys")

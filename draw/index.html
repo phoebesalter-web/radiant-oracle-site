@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Draw a Card · Phoebe Affirmations</title>
-<meta name="description" content="Let the card choose you. Draw a Phoebe affirmation card.">
+<meta name="description" content="A moment for yourself. Draw one of 64 Keys and follow wherever it takes you.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Lato:wght@400;700&display=swap" rel="stylesheet">
@@ -47,10 +47,9 @@
   .back .hint { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 18px; color: var(--soft); margin-top: 18px; }
   .front { background: var(--paper); transform: rotateY(180deg); justify-content: space-between; }
   .front .end { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-  .front .end.partner { transform: rotate(180deg); opacity: .55; }
   .front .k { font-size: 12px; letter-spacing: .24em; color: var(--gold-text); font-weight: 700; }
-  .front .t { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 22px; line-height: 1.25; color: var(--ink); }
-  .front .end.partner .t { font-size: 17px; }
+  .draw-lead { text-align: center; margin: -14px 0 24px; color: var(--soft); }
+  .front .t { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 26px; line-height: 1.25; color: var(--ink); }
   .front .mid { color: var(--gold); font-size: 22px; }
   .actions { display: flex; flex-direction: column; align-items: center; gap: 12px; }
   .btn {
@@ -77,7 +76,8 @@
     <div class="tag">Affirmations</div>
   </header>
 
-  <p class="intro">Let the card choose you.</p>
+  <p class="intro">A moment for yourself.</p>
+  <p class="draw-lead">Draw one of 64 Keys and follow wherever it takes you.</p>
 
   <div class="stage">
     <div class="card" id="card" role="button" tabindex="0" aria-label="Shuffle and draw a card">
@@ -88,9 +88,9 @@
         <div class="hint">Tap to draw</div>
       </div>
       <div class="face front" aria-live="polite">
+        <div class="mid">✦</div>
         <div class="end lead"><span class="k" id="leadKey"></span><span class="t" id="leadText"></span></div>
         <div class="mid">✦</div>
-        <div class="end partner"><span class="k" id="partKey"></span><span class="t" id="partText"></span></div>
       </div>
     </div>
   </div>
@@ -117,9 +117,7 @@
 
     function pick() {
       var deck = window.DECK || [];
-      var c = deck[Math.floor(Math.random() * deck.length)];
-      var flip = Math.random() < 0.5;
-      return { card: c, lead: flip ? c.b : c.a, other: flip ? c.a : c.b };
+      return deck[Math.floor(Math.random() * deck.length)];
     }
 
     function draw() {
@@ -133,11 +131,9 @@
         setTimeout(function () {
           card.classList.remove('shuffle');
           var r = pick();
-          document.getElementById('leadKey').textContent = 'KEY ' + r.lead;
-          document.getElementById('leadText').textContent = r.card.aff[r.lead];
-          document.getElementById('partKey').textContent = 'KEY ' + r.other;
-          document.getElementById('partText').textContent = r.card.aff[r.other];
-          go.href = '../keys/' + r.card.a + '-' + r.card.b + '/#' + r.lead;
+          document.getElementById('leadKey').textContent = 'KEY ' + r.k;
+          document.getElementById('leadText').textContent = r.aff;
+          go.href = '../keys/' + r.k + '/';
           card.classList.add('flipped');
           setTimeout(function () { go.hidden = false; again.hidden = false; busy = false; }, 700);
         }, 650);

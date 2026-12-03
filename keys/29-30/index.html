@@ -4,11 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Keys 29 &amp; 30 · Phoebe Affirmations</title>
-<meta name="description" content="I commit to myself, again and again. I hold my desires lightly. Discover how they meet.">
+<meta name="description" content="Keys 29 and 30 · Phoebe Affirmations.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Lato:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
+<style>.pair .pick { text-decoration: none; color: inherit; display: block; }</style>
+<script>
+  /* Old links such as /keys/29-30/#30 go straight to that key's own page. */
+  (function () {
+    var h = location.hash.replace('#', '');
+    if (h === '29' || h === '30') location.replace('../' + h + '/');
+  })();
+</script>
 </head>
 <body>
 <main>
@@ -19,98 +27,20 @@
     <div class="tag">Affirmations</div>
   </header>
 
-  <p class="intro">Every card holds a pair. Discover how they meet.</p>
-
-  <p class="choose">Which one chose you?</p>
+  <p class="choose">Keys to explore</p>
   <div class="pair">
-    <button class="pick" data-lead="29" aria-pressed="false">
+    <a class="pick" href="../29/">
       <span class="num">KEY 29</span>
       <span class="line">I commit to myself, again and again.</span>
-    </button>
-    <button class="pick" data-lead="30" aria-pressed="false">
+    </a>
+    <a class="pick" href="../30/">
       <span class="num">KEY 30</span>
       <span class="line">I hold my desires lightly.</span>
-    </button>
+    </a>
   </div>
-
-  <!-- Key 29 leads -->
-  <section class="journey" id="lead-29" hidden>
-    <div class="step">
-      <p class="label">The card that chose you</p>
-      <p class="affirmation">I commit to myself, again and again.</p>
-      <p>This is Key 29, Daily Yes. Commitment isn&#x27;t a single promise. It&#x27;s saying yes to yourself again each day, especially on the days it&#x27;s hard.</p>
-    </div>
-    <div class="step">
-      <p class="label">Turn the card around</p>
-      <p class="affirmation">I hold my desires lightly.</p>
-      <p>Every key has a partner, its other half. Yours is Key 30, Light Longing, which keeps your commitment joyful rather than heavy.</p>
-    </div>
-    <div class="step">
-      <p class="label">Try this</p>
-      <p class="practice">Place both hands on your belly and feel it rise and fall. With each breath out, say silently, &quot;Yes.&quot; Let each yes be to you.</p>
-    </div>
-    <div class="step">
-      <p class="label">Sit with it</p>
-      <p class="questions">What would it mean to choose myself today?<br>What am I ready to recommit to?</p>
-    </div>
-  </section>
-
-  <!-- Key 30 leads -->
-  <section class="journey" id="lead-30" hidden>
-    <div class="step">
-      <p class="label">The card that chose you</p>
-      <p class="affirmation">I hold my desires lightly.</p>
-      <p>This is Key 30, Light Longing. Wanting things is natural. Holding them lightly means enjoying the longing without needing everything to happen right now.</p>
-    </div>
-    <div class="step">
-      <p class="label">Turn the card around</p>
-      <p class="affirmation">I commit to myself, again and again.</p>
-      <p>Every key has a partner, its other half. Yours is Key 29, Daily Yes, which keeps you steady while your desires unfold.</p>
-    </div>
-    <div class="step">
-      <p class="label">Try this</p>
-      <p class="practice">Hold out an open palm and imagine a feather resting on it. Feel how lightly you&#x27;d hold it so it doesn&#x27;t blow away or get crushed. Hold your wishes like that.</p>
-    </div>
-    <div class="step">
-      <p class="label">Sit with it</p>
-      <p class="questions">What am I longing for?<br>How would it feel to hold that longing more lightly?</p>
-    </div>
-  </section>
-
-  <section class="meet">
-    <h2>If this was hard to reach</h2>
-    <p>Some shifts come more easily with someone beside you. I'm Phoebe, of Radiant Oracle: a PSYCH-K® coach, Human Design coach, astrologer and tarot coach, and a long-time explorer of the Gene Keys. I work one to one and in groups, helping you change the beliefs that hold you back and read your own life more clearly.</p>
-    <p>Follow along on Instagram for more practices, or message me there to see how I can help.</p>
-    <div class="links">
-      <a href="https://www.instagram.com/radiant.oracle/">Instagram</a>
-    </div>
-  </section>
 
   <footer>A kinder you · A brighter tomorrow</footer>
 
 </main>
-<script>
-  (function () {
-    var keys = ['29', '30'];
-    var picks = document.querySelectorAll('.pick');
-    function show(lead, scroll) {
-      picks.forEach(function (btn) {
-        btn.setAttribute('aria-pressed', btn.dataset.lead === lead ? 'true' : 'false');
-      });
-      keys.forEach(function (k) {
-        document.getElementById('lead-' + k).hidden = (k !== lead);
-      });
-      if (scroll) document.getElementById('lead-' + lead).scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-    picks.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        history.replaceState(null, '', '#' + btn.dataset.lead);
-        show(btn.dataset.lead, true);
-      });
-    });
-    var start = location.hash.replace('#', '');
-    if (keys.indexOf(start) !== -1) show(start, false);
-  })();
-</script>
 </body>
 </html>

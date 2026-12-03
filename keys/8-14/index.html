@@ -4,11 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Keys 8 &amp; 14 · Phoebe Affirmations</title>
-<meta name="description" content="I dare to be unmistakably me. I do what I love, and I do it well. Discover how they meet.">
+<meta name="description" content="Keys 8 and 14 · Phoebe Affirmations.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Lato:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
+<style>.pair .pick { text-decoration: none; color: inherit; display: block; }</style>
+<script>
+  /* Old links such as /keys/8-14/#14 go straight to that key's own page. */
+  (function () {
+    var h = location.hash.replace('#', '');
+    if (h === '8' || h === '14') location.replace('../' + h + '/');
+  })();
+</script>
 </head>
 <body>
 <main>
@@ -19,98 +27,20 @@
     <div class="tag">Affirmations</div>
   </header>
 
-  <p class="intro">Every card holds a pair. Discover how they meet.</p>
-
-  <p class="choose">Which one chose you?</p>
+  <p class="choose">Keys to explore</p>
   <div class="pair">
-    <button class="pick" data-lead="8" aria-pressed="false">
+    <a class="pick" href="../8/">
       <span class="num">KEY 8</span>
       <span class="line">I dare to be unmistakably me.</span>
-    </button>
-    <button class="pick" data-lead="14" aria-pressed="false">
+    </a>
+    <a class="pick" href="../14/">
       <span class="num">KEY 14</span>
       <span class="line">I do what I love, and I do it well.</span>
-    </button>
+    </a>
   </div>
-
-  <!-- Key 8 leads -->
-  <section class="journey" id="lead-8" hidden>
-    <div class="step">
-      <p class="label">The card that chose you</p>
-      <p class="affirmation">I dare to be unmistakably me.</p>
-      <p>This is Key 8, True Colours. There&#x27;s no one else quite like you, and the world doesn&#x27;t need a copy of anyone. Being yourself is your greatest contribution.</p>
-    </div>
-    <div class="step">
-      <p class="label">Turn the card around</p>
-      <p class="affirmation">I do what I love, and I do it well.</p>
-      <p>Every key has a partner, its other half. Yours is Key 14, Joyful Work: what happens when you put your true self into your work.</p>
-    </div>
-    <div class="step">
-      <p class="label">Try this</p>
-      <p class="practice">Think of a moment when you felt completely yourself. Remember where you were and how your body felt. Let that feeling fill you now.</p>
-    </div>
-    <div class="step">
-      <p class="label">Sit with it</p>
-      <p class="questions">Where am I trying to fit in?<br>What would I do differently if I stopped?</p>
-    </div>
-  </section>
-
-  <!-- Key 14 leads -->
-  <section class="journey" id="lead-14" hidden>
-    <div class="step">
-      <p class="label">The card that chose you</p>
-      <p class="affirmation">I do what I love, and I do it well.</p>
-      <p>This is Key 14, Joyful Work. When you work from love rather than pressure, effort turns into flow, and the results tend to take care of themselves.</p>
-    </div>
-    <div class="step">
-      <p class="label">Turn the card around</p>
-      <p class="affirmation">I dare to be unmistakably me.</p>
-      <p>Every key has a partner, its other half. Yours is Key 8, True Colours, a reminder that how you do it is as much yours as what you do.</p>
-    </div>
-    <div class="step">
-      <p class="label">Try this</p>
-      <p class="practice">Think of something you love doing. Notice where in your body you feel the pleasure of it. Breathe into that spot and let it grow.</p>
-    </div>
-    <div class="step">
-      <p class="label">Sit with it</p>
-      <p class="questions">What do I do that makes time disappear?<br>How could I make a little more room for it?</p>
-    </div>
-  </section>
-
-  <section class="meet">
-    <h2>If this was hard to reach</h2>
-    <p>Some shifts come more easily with someone beside you. I'm Phoebe, of Radiant Oracle: a PSYCH-K® coach, Human Design coach, astrologer and tarot coach, and a long-time explorer of the Gene Keys. I work one to one and in groups, helping you change the beliefs that hold you back and read your own life more clearly.</p>
-    <p>Follow along on Instagram for more practices, or message me there to see how I can help.</p>
-    <div class="links">
-      <a href="https://www.instagram.com/radiant.oracle/">Instagram</a>
-    </div>
-  </section>
 
   <footer>A kinder you · A brighter tomorrow</footer>
 
 </main>
-<script>
-  (function () {
-    var keys = ['8', '14'];
-    var picks = document.querySelectorAll('.pick');
-    function show(lead, scroll) {
-      picks.forEach(function (btn) {
-        btn.setAttribute('aria-pressed', btn.dataset.lead === lead ? 'true' : 'false');
-      });
-      keys.forEach(function (k) {
-        document.getElementById('lead-' + k).hidden = (k !== lead);
-      });
-      if (scroll) document.getElementById('lead-' + lead).scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-    picks.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        history.replaceState(null, '', '#' + btn.dataset.lead);
-        show(btn.dataset.lead, true);
-      });
-    });
-    var start = location.hash.replace('#', '');
-    if (keys.indexOf(start) !== -1) show(start, false);
-  })();
-</script>
 </body>
 </html>
