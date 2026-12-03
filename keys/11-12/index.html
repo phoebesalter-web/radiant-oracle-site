@@ -36,6 +36,25 @@
   #lead-12 .step:nth-child(2) .label { color: var(--ka-deep); }
   #lead-11 .step + .step, #lead-12 .step + .step { border-top-color: color-mix(in srgb, var(--ka) 50%, var(--kb)); }
 </style>
+<style>
+  /* Key 12 progressive-reveal experiment (scoped to #lead-12 only) */
+  #lead-12 .rx-next { margin: 22px 0 4px; text-align: center; }
+  #lead-12 .rx-btn {
+    font: inherit; font-weight: 700; font-size: 17px; letter-spacing: .02em;
+    min-height: 52px; width: 100%; max-width: 360px; padding: 14px 24px;
+    color: var(--kb-deep, #2f6683); background: color-mix(in srgb, var(--kb, #a9d2e6) 22%, var(--paper));
+    border: 2px solid var(--kb, #a9d2e6); border-radius: 999px; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #lead-12 .rx-btn:hover { background: color-mix(in srgb, var(--kb, #a9d2e6) 38%, var(--paper)); }
+  #lead-12 .rx-btn:focus-visible, #lead-12 .label:focus-visible { outline: 3px solid var(--kb-deep, #2f6683); outline-offset: 3px; }
+  #lead-12 .label:focus { outline: none; }
+  #lead-12 .rx-next[hidden], #lead-12 .step[hidden] { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    #lead-12 .step.rx-in { animation: rxFade .5s ease both; }
+    @keyframes rxFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  }
+</style>
 </head>
 <body>
 <main>
@@ -101,21 +120,31 @@
       <p class="affirmation">I choose my words with care and courage.</p>
       <p>This is Key 12, Brave Words. Your words carry weight. Choosing them with care isn&#x27;t holding back; it&#x27;s letting what you say land where it&#x27;s meant to.</p>
     </div>
-    <div class="step">
+    <div class="rx-next" data-rx-reveals="rx-try" hidden>
+      <button type="button" class="rx-btn" aria-controls="rx-try" aria-expanded="false">Try This</button>
+    </div>
+    <!-- Kept in the source but not shown in this experimental journey: partner explanation (Key 11) -->
+    <div class="step" data-rx-held>
       <p class="label">Turn the card around</p>
       <p class="affirmation">I honour the dreams that light me up.</p>
       <p>Every key has a partner, its other half. Yours is Key 11, Guiding Dreams. Courage needs something worth speaking for. Key 11 is the dream your words are here to serve.</p>
     </div>
-    <div class="step">
-      <p class="label">Try this</p>
+    <div class="step" id="rx-try" data-rx-stage>
+      <p class="label" tabindex="-1">Try this</p>
       <p class="practice">Place your fingertips lightly on your throat and hum softly for a breath or two. Feel your voice. Then think of one true thing you&#x27;d like to say.</p>
     </div>
-    <div class="step">
-      <p class="label">Sit with it</p>
+    <div class="rx-next" data-rx-reveals="rx-sit" hidden>
+      <button type="button" class="rx-btn" aria-controls="rx-sit" aria-expanded="false">Sit With It</button>
+    </div>
+    <div class="step" id="rx-sit" data-rx-stage>
+      <p class="label" tabindex="-1">Sit with it</p>
       <p class="questions">What have I been holding back from saying?<br>What truth sits underneath it?</p>
     </div>
-    <div class="step">
-      <p class="label">Come back to yourself</p>
+    <div class="rx-next" data-rx-reveals="rx-back" hidden>
+      <button type="button" class="rx-btn" aria-controls="rx-back" aria-expanded="false">Come Back to Yourself</button>
+    </div>
+    <div class="step" id="rx-back" data-rx-stage>
+      <p class="label" tabindex="-1">Come back to yourself</p>
       <p>Take one more gentle breath.</p>
       <p>Feel your feet on the ground and notice how your body feels now.</p>
       <p>Return to the affirmation and the question you've just explored.</p>
@@ -165,6 +194,32 @@
     });
     var start = location.hash.replace('#', '');
     if (keys.indexOf(start) !== -1) show(start, false);
+  })();
+</script>
+<script>
+  /* Key 12 progressive reveal (scoped to #lead-12; Key 11 is not touched) */
+  (function () {
+    var sec = document.getElementById('lead-12');
+    if (!sec) return;
+    var held = sec.querySelectorAll('[data-rx-held], [data-rx-stage]');
+    var wraps = sec.querySelectorAll('.rx-next');
+    held.forEach(function (el) { el.hidden = true; });
+    if (wraps.length) wraps[0].hidden = false;
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    wraps.forEach(function (wrap, n) {
+      var btn = wrap.querySelector('.rx-btn');
+      btn.addEventListener('click', function () {
+        var stage = document.getElementById(wrap.getAttribute('data-rx-reveals'));
+        stage.hidden = false;
+        stage.classList.add('rx-in');
+        btn.setAttribute('aria-expanded', 'true');
+        wrap.hidden = true;
+        if (wraps[n + 1]) wraps[n + 1].hidden = false;
+        var label = stage.querySelector('.label');
+        if (label) label.focus({ preventScroll: true });
+        stage.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+      });
+    });
   })();
 </script>
 </body>
