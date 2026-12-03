@@ -50,10 +50,18 @@
   #lead-12 .rx-btn:focus-visible, #lead-12 .label:focus-visible { outline: 3px solid var(--kb-deep, #2f6683); outline-offset: 3px; }
   #lead-12 .label:focus { outline: none; }
   #lead-12 .rx-next[hidden], #lead-12 .step[hidden] { display: none; }
+  #rx-meet[hidden] { display: none; }
   @media (prefers-reduced-motion: no-preference) {
     #lead-12 .step.rx-in { animation: rxFade .5s ease both; }
-    @keyframes rxFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @keyframes rxFade { from { opacity: 0; } to { opacity: 1; } }
   }
+  /* Key 12 chosen affirmation is the focal point */
+  #lead-12 > .step:first-child .affirmation { font-size: 34px; line-height: 1.2; margin-bottom: 18px; }
+  @media (max-width: 520px) { #lead-12 > .step:first-child .affirmation { font-size: 30px; } }
+  /* While Key 12 is selected, Key 11's card steps back (still tappable) */
+  .pair:has(.pick[data-lead="12"][aria-pressed="true"]) .pick[data-lead="11"] { opacity: .55; box-shadow: none; }
+  .pair:has(.pick[data-lead="12"][aria-pressed="true"]) .pick[data-lead="11"]:hover,
+  .pair:has(.pick[data-lead="12"][aria-pressed="true"]) .pick[data-lead="11"]:focus-visible { opacity: 1; }
 </style>
 </head>
 <body>
@@ -157,7 +165,7 @@
     </div>
   </section>
 
-  <section class="meet">
+  <section class="meet" id="rx-meet">
     <h2>A little more about Phoebe</h2>
     <p class="meet-lead">Your answers are already within you. I help you hear them more clearly.</p>
     <p>I'm Phoebe, creator of Radiant Oracle.</p>
@@ -206,6 +214,26 @@
     held.forEach(function (el) { el.hidden = true; });
     if (wraps.length) wraps[0].hidden = false;
     var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var meet = document.getElementById('rx-meet');
+    var back = document.getElementById('rx-back');
+
+    // "A little more about Phoebe" waits for the final stage while Key 12 is open.
+    function syncMeet() {
+      if (!meet) return;
+      meet.hidden = !sec.hidden && back.hidden;
+    }
+    new MutationObserver(syncMeet).observe(sec, { attributes: true, attributeFilter: ['hidden'] });
+    syncMeet();
+
+    // Bring the new heading to a comfortable reading position: clear of the browser
+    // toolbar, with its first lines visible beneath it.
+    function bringIntoView(el) {
+      var vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
+      var gap = Math.max(80, Math.round(vh * 0.16));
+      var top = el.getBoundingClientRect().top + window.pageYOffset - gap;
+      window.scrollTo({ top: Math.max(0, top), behavior: calm ? 'auto' : 'smooth' });
+    }
+
     wraps.forEach(function (wrap, n) {
       var btn = wrap.querySelector('.rx-btn');
       btn.addEventListener('click', function () {
@@ -215,9 +243,10 @@
         btn.setAttribute('aria-expanded', 'true');
         wrap.hidden = true;
         if (wraps[n + 1]) wraps[n + 1].hidden = false;
+        syncMeet();
         var label = stage.querySelector('.label');
         if (label) label.focus({ preventScroll: true });
-        stage.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+        bringIntoView(stage);
       });
     });
   })();
