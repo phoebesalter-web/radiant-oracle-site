@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Remove My Storm · Phoebe Affirmations (private prototype)</title>
+<meta name="description" content="A private prototype: a gentle reflection using a demonstration placement.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../reveal.css">
+<style>
+  /* Remove My Storm prototype: only what the shared styles don't already cover */
+  .storm-tag { text-align: center; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--soft); margin: 0 0 22px; }
+  .storm-demo { font-size: 15px; color: var(--soft); border-left: 3px solid var(--gold-soft); padding-left: 14px; margin: 0 0 22px; }
+  .storm-demo strong { color: var(--ink); font-weight: 700; }
+  .storm-care { background: color-mix(in srgb, var(--gold-soft) 14%, var(--paper)); border: 1px solid var(--gold-soft); border-radius: 14px; padding: 16px 18px; margin: 22px 0 0; }
+  .storm-care p { margin: 0 0 10px; font-size: 15px; }
+  .storm-care p:last-child { margin-bottom: 0; }
+  .storm-controls { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 26px 0 4px; }
+  .storm-controls[hidden] { display: none; }
+  .storm-skip { font: inherit; font-size: 15px; min-height: 44px; padding: 8px 16px; background: none; border: 0; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  .storm-skip:focus-visible { outline: 3px solid var(--gold-text); outline-offset: 3px; }
+  .storm-ground { margin-top: 18px; font-size: 15px; }
+  .storm-ground summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--gold-text); font-weight: 700; }
+  .storm-ground summary:focus-visible { outline: 3px solid var(--gold-text); outline-offset: 3px; }
+  .storm-ground p { margin: 6px 0; }
+  .storm-keys { margin-top: 18px; }
+  .storm-leave { text-align: center; margin: 22px 0 0; font-size: 15px; }
+  .storm-leave a { color: var(--ink); text-underline-offset: 4px; }
+</style>
+</head>
+<body>
+<main>
+
+  <header class="brand">
+    <div class="star">✦</div>
+    <p class="name">Phoebe</p>
+    <div class="tag">Affirmations</div>
+  </header>
+
+  <p class="storm-tag">Remove My Storm · private prototype</p>
+
+  <section class="journey rx" id="journey" aria-label="Remove My Storm, a reflection">
+
+    <div class="step" id="storm-intro">
+      <p class="label">Remove My Storm</p>
+      <p class="storm-demo"><strong>Demonstration placement:</strong> Pluto · Gene Key 18, Line 2<br>Gene Key 18: Judgment → Integrity → Perfection<br>This is an example, not calculated from anyone's birth date.</p>
+      <p>Sometimes the ways we learned to feel safe and connected become patterns we carry into adulthood.</p>
+      <p>We can explore those patterns with curiosity rather than judgment.</p>
+      <p>Your Pluto placement offers a symbolic starting point. It cannot tell you what happened in your childhood or determine who you are.</p>
+      <p>You decide what, if anything, resonates.</p>
+      <div class="storm-care" role="note" aria-label="Before you begin">
+        <p>This is a space for gentle reflection. It is not therapy or psychological treatment, and it doesn't diagnose anything or promise healing.</p>
+        <p>There is no right way to feel, and nothing you are meant to forgive, reconcile or change.</p>
+        <p>You can pause, skip or leave at any time. You don't need to write anything, and nothing you think or write here is stored or sent anywhere.</p>
+      </div>
+      <details class="storm-ground">
+        <summary>Need a moment? Ground here</summary>
+        <p>Take one more gentle breath.</p>
+        <p>Feel your feet on the ground and notice how your body feels now.</p>
+      </details>
+      <div class="storm-controls" data-reveals="storm-notice" hidden>
+        <button type="button" class="rx-btn" aria-controls="storm-notice" aria-expanded="false">Begin gently</button>
+        <button type="button" class="storm-skip" data-skip>Skip to the Keys</button>
+      </div>
+    </div>
+
+    <div class="step" id="storm-notice" data-storm-stage>
+      <p class="label" tabindex="-1">Notice</p>
+      <p class="questions">What did I learn about getting things right or earning recognition?</p>
+      <details class="storm-ground">
+        <summary>Need a moment? Ground here</summary>
+        <p>Take one more gentle breath.</p>
+        <p>Feel your feet on the ground and notice how your body feels now.</p>
+      </details>
+      <div class="storm-controls" data-reveals="storm-explore" hidden>
+        <button type="button" class="rx-btn" aria-controls="storm-explore" aria-expanded="false">Next prompt</button>
+        <button type="button" class="storm-skip" data-skip>Skip the rest</button>
+      </div>
+    </div>
+
+    <div class="step" id="storm-explore" data-storm-stage>
+      <p class="label" tabindex="-1">Explore</p>
+      <p class="questions">Is there a way I still judge myself for how I learned to adapt?</p>
+      <details class="storm-ground">
+        <summary>Need a moment? Ground here</summary>
+        <p>Take one more gentle breath.</p>
+        <p>Feel your feet on the ground and notice how your body feels now.</p>
+      </details>
+      <div class="storm-controls" data-reveals="storm-recognise" hidden>
+        <button type="button" class="rx-btn" aria-controls="storm-recognise" aria-expanded="false">Next prompt</button>
+        <button type="button" class="storm-skip" data-skip>Skip the rest</button>
+      </div>
+    </div>
+
+    <div class="step" id="storm-recognise" data-storm-stage>
+      <p class="label" tabindex="-1">Recognise</p>
+      <p class="questions">What changes when I offer myself the kindness I would offer a dear friend?</p>
+      <details class="storm-ground">
+        <summary>Need a moment? Ground here</summary>
+        <p>Take one more gentle breath.</p>
+        <p>Feel your feet on the ground and notice how your body feels now.</p>
+      </details>
+      <div class="storm-controls" data-reveals="storm-keys" hidden>
+        <button type="button" class="rx-btn" aria-controls="storm-keys" aria-expanded="false">Continue</button>
+      </div>
+    </div>
+
+    <div class="step" id="storm-keys" data-storm-stage>
+      <p class="label" tabindex="-1">Keys to explore</p>
+      <div class="invite storm-keys">
+        <a class="invite-item" href="../keys/18/">
+          <span class="invite-icon" aria-hidden="true">✦</span>
+          <span class="invite-text"><span class="invite-title">Explore Key 18 — Kind Growth</span><span class="invite-sub">I grow with kindness towards myself.</span></span>
+        </a>
+        <a class="invite-item" href="../keys/17/">
+          <span class="invite-icon" aria-hidden="true">✦</span>
+          <span class="invite-text"><span class="invite-title">Explore Key 17 — Heart's View</span><span class="invite-sub">I see the bigger picture with my heart. Key 17 is Key 18's programming partner.</span></span>
+        </a>
+      </div>
+      <p class="storm-leave"><a href="../">Leave quietly</a></p>
+    </div>
+
+  </section>
+
+  <footer>A kinder you · A brighter tomorrow</footer>
+
+</main>
+<script>
+  /* Remove My Storm prototype. Reveals one prompt at a time. Nothing is typed, stored or sent. */
+  (function () {
+    var journey = document.getElementById('journey');
+    var stages = journey.querySelectorAll('[data-storm-stage]');
+    var controls = journey.querySelectorAll('.storm-controls');
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    stages.forEach(function (s) { s.hidden = true; });
+    controls.forEach(function (c) { c.hidden = true; });
+    document.querySelector('#storm-intro .storm-controls').hidden = false;
+
+    function bringIntoView(el) {
+      var vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
+      var gap = Math.max(80, Math.round(vh * 0.16));
+      var top = el.getBoundingClientRect().top + window.pageYOffset - gap;
+      window.scrollTo({ top: Math.max(0, top), behavior: calm ? 'auto' : 'smooth' });
+    }
+
+    function reveal(id, from) {
+      var stage = document.getElementById(id);
+      if (id === 'storm-keys') { controls.forEach(function (c) { c.hidden = true; }); }
+      else { from.hidden = true; }
+      stage.hidden = false;
+      stage.classList.add('rx-in');
+      var next = stage.querySelector('.storm-controls');
+      if (next && id !== 'storm-keys') next.hidden = false;
+      var label = stage.querySelector('.label');
+      if (label) label.focus({ preventScroll: true });
+      bringIntoView(stage);
+    }
+
+    controls.forEach(function (c) {
+      var go = c.querySelector('.rx-btn');
+      go.addEventListener('click', function () { go.setAttribute('aria-expanded', 'true'); reveal(c.getAttribute('data-reveals'), c); });
+      var skip = c.querySelector('[data-skip]');
+      if (skip) skip.addEventListener('click', function () { reveal('storm-keys', c); });
+    });
+  })();
+</script>
+</body>
+</html>
