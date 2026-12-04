@@ -917,6 +917,26 @@ MEET = """  <section class="meet" id="rx-meet">
   </section>
 """
 
+INSTAGRAM = "https://www.instagram.com/radiant.oracle/"
+
+# Three gentle invitations, shown after "Come back to yourself". Shared by all 64 key pages.
+# "Explore with Phoebe" uses Instagram, the current contact route; swap the href when an enquiry form exists.
+INVITE = f"""  <section class="invite" id="rx-invite" aria-label="Where next">
+    <a class="invite-item" href="../../draw/">
+      <span class="invite-icon" aria-hidden="true">✨</span>
+      <span class="invite-text"><span class="invite-title">Draw another card</span><span class="invite-sub">See what wants to meet you next.</span></span>
+    </a>
+    <a class="invite-item" href="{INSTAGRAM}" rel="noopener">
+      <span class="invite-icon" aria-hidden="true">💜</span>
+      <span class="invite-text"><span class="invite-title">Explore with Phoebe</span><span class="invite-sub">If something has opened up that you'd like to explore, you're welcome to connect.</span></span>
+    </a>
+    <a class="invite-item" href="{INSTAGRAM}" rel="noopener">
+      <span class="invite-icon" aria-hidden="true">🌹</span>
+      <span class="invite-text"><span class="invite-title">Follow on Instagram</span><span class="invite-sub">Stay connected for more moments of reflection and inspiration.</span></span>
+    </a>
+  </section>
+"""
+
 FONTS = """<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Lato:wght@400;700&display=swap" rel="stylesheet">"""
@@ -1025,6 +1045,7 @@ def key_page(key):
 {COME_BACK}    </div>
   </section>
 
+{INVITE}
 {MEET}
   <footer>A kinder you · A brighter tomorrow</footer>
 

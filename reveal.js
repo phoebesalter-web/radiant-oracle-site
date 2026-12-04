@@ -6,11 +6,13 @@
   var stages = journey.querySelectorAll('[data-rx-stage]');
   var wraps = journey.querySelectorAll('.rx-next');
   var meet = document.getElementById('rx-meet');
+  var invite = document.getElementById('rx-invite');
   var last = document.getElementById('rx-back');
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   stages.forEach(function (el) { el.hidden = true; });
   if (meet) meet.hidden = true;
+  if (invite) invite.hidden = true;
   wraps.forEach(function (w) { w.hidden = true; });
   if (wraps.length) wraps[0].hidden = false;
 
@@ -32,7 +34,10 @@
       btn.setAttribute('aria-expanded', 'true');
       wrap.hidden = true;
       if (wraps[n + 1]) wraps[n + 1].hidden = false;
-      if (stage === last && meet) { meet.hidden = false; meet.classList.add('rx-in'); }
+      if (stage === last) {
+        // After the final stage: three gentle invitations, then a little more about Phoebe.
+        [invite, meet].forEach(function (el) { if (el) { el.hidden = false; el.classList.add('rx-in'); } });
+      }
       var label = stage.querySelector('.label');
       if (label) label.focus({ preventScroll: true });
       bringIntoView(stage);

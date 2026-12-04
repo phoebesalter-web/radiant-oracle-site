@@ -23,3 +23,21 @@
   .rx-in { animation: rxFade .5s ease both; }
   @keyframes rxFade { from { opacity: 0; } to { opacity: 1; } }
 }
+
+/* Three gentle invitations after the final stage */
+.invite { margin-top: 28px; display: grid; gap: 12px; }
+.invite[hidden] { display: none; }
+.invite-item {
+  display: flex; align-items: center; gap: 16px;
+  min-height: 72px; padding: 16px 20px;
+  background: color-mix(in srgb, var(--key, var(--gold-soft)) 10%, var(--paper));
+  border: 1px solid var(--key, var(--gold-soft)); border-radius: 18px;
+  color: var(--ink); text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.invite-item:hover { background: color-mix(in srgb, var(--key, var(--gold-soft)) 22%, var(--paper)); }
+.invite-item:focus-visible { outline: 3px solid var(--key-deep, var(--gold-text)); outline-offset: 3px; }
+.invite-icon { font-size: 26px; line-height: 1; flex: none; width: 34px; text-align: center; }
+.invite-text { display: flex; flex-direction: column; gap: 2px; }
+.invite-title { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 23px; line-height: 1.2; }
+.invite-sub { font-size: 15px; line-height: 1.5; color: var(--soft); }
