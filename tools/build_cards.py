@@ -922,20 +922,26 @@ INSTAGRAM = "https://www.instagram.com/radiant.oracle/"
 # Three gentle invitations, shown after "Come back to yourself". Shared by all 64 key pages.
 # "Explore with Phoebe" uses Instagram, the current contact route; swap the href when an enquiry form exists.
 INVITE = f"""  <section class="invite" id="rx-invite" aria-label="Where next">
-    <a class="invite-item" href="../../draw/">
+    <a class="invite-item" href="../../draw/" data-goatcounter-click="invite-draw-another" data-goatcounter-title="Invitation: Draw another card">
       <span class="invite-icon" aria-hidden="true">✨</span>
       <span class="invite-text"><span class="invite-title">Draw another card</span><span class="invite-sub">See what wants to meet you next.</span></span>
     </a>
-    <a class="invite-item" href="{INSTAGRAM}" rel="noopener">
+    <a class="invite-item" href="{INSTAGRAM}" rel="noopener" data-goatcounter-click="invite-explore-with-phoebe" data-goatcounter-title="Invitation: Explore with Phoebe">
       <span class="invite-icon" aria-hidden="true">💜</span>
       <span class="invite-text"><span class="invite-title">Explore with Phoebe</span><span class="invite-sub">If something has opened up that you'd like to explore, you're welcome to connect.</span></span>
     </a>
-    <a class="invite-item" href="{INSTAGRAM}" rel="noopener">
+    <a class="invite-item" href="{INSTAGRAM}" rel="noopener" data-goatcounter-click="invite-follow-instagram" data-goatcounter-title="Invitation: Follow on Instagram">
       <span class="invite-icon" aria-hidden="true">🌹</span>
       <span class="invite-text"><span class="invite-title">Follow on Instagram</span><span class="invite-sub">Stay connected for more moments of reflection and inspiration.</span></span>
     </a>
   </section>
 """
+
+def analytics_head(prefix):
+    return f"""<script src="{prefix}analytics.js"></script>
+<script data-goatcounter="https://phoebe.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>"""
+
+PRIVACY_NOTE = """<p class="privacy-note">This site uses GoatCounter for anonymous, cookie-free visit counts, such as which pages and Keys are explored. It doesn't collect names, reflections or other personal details, and it skips browsers that ask not to be tracked.</p>"""
 
 FONTS = """<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1012,13 +1018,14 @@ def key_page(key):
 {FONTS}
 <link rel="stylesheet" href="../../style.css">
 <link rel="stylesheet" href="../../reveal.css">{theme_css(key)}
+{analytics_head("../../")}
 </head>
 <body>
 <main>
 
 {BRAND}
 
-  <section class="journey rx" id="journey" aria-label="Key {k}, {e(key["name"])}">
+  <section class="journey rx" id="journey" data-key="{k}" aria-label="Key {k}, {e(key["name"])}">
     <div class="step">
       <p class="label">The card that chose you</p>
       <p class="affirmation">{e(key["aff"])}</p>
@@ -1048,6 +1055,7 @@ def key_page(key):
 {INVITE}
 {MEET}
   <footer>A kinder you · A brighter tomorrow</footer>
+  {PRIVACY_NOTE}
 
 </main>
 <script src="../../reveal.js"></script>

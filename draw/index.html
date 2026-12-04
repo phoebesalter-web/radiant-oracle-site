@@ -9,6 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Lato:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
+<script src="../analytics.js"></script>
+<script data-goatcounter="https://phoebe.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <style>
   .stage { display: flex; justify-content: center; margin: 8px 0 28px; perspective: 1200px; }
   .card {
@@ -62,6 +64,7 @@
   .draw-main { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
   .draw-foot { margin-top: auto; padding-top: 40px; }
   .draw-foot p { margin: 0 0 10px; }
+  .draw-foot .privacy-note { margin: 22px auto 0; text-transform: none; letter-spacing: normal; font-size: 12px; }
   .home-link { color: var(--ink); text-decoration-color: var(--gold); text-underline-offset: 4px; letter-spacing: .18em; }
   @media (prefers-reduced-motion: reduce) {
     .card { transition: none; } .card.shuffle { animation: none; }
@@ -104,6 +107,7 @@
   <footer class="draw-foot">
     <p>A kinder you · A brighter tomorrow</p>
     <p><a href="../" class="home-link">Phoebe Affirmations</a></p>
+    <p class="privacy-note">This site uses GoatCounter for anonymous, cookie-free visit counts, such as which pages and Keys are explored. It doesn't collect names, reflections or other personal details, and it skips browsers that ask not to be tracked.</p>
   </footer>
 </main>
 <script src="deck.js"></script>
@@ -134,6 +138,7 @@
           document.getElementById('leadKey').textContent = 'KEY ' + r.k;
           document.getElementById('leadText').textContent = r.aff;
           go.href = '../keys/' + r.k + '/';
+          if (window.track) { window.track('card-drawn', 'Card drawn'); window.track('key-drawn-' + r.k, 'Key ' + r.k + ' drawn'); }
           card.classList.add('flipped');
           setTimeout(function () { go.hidden = false; again.hidden = false; busy = false; }, 700);
         }, 650);

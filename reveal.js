@@ -35,6 +35,12 @@
       wrap.hidden = true;
       if (wraps[n + 1]) wraps[n + 1].hidden = false;
       if (stage === last) {
+        // Anonymous count of visitors who reach the final stage (no text is ever sent).
+        if (window.track) {
+          var key = journey.getAttribute('data-key');
+          window.track('come-back-revealed', 'Come Back to Yourself revealed');
+          window.track('come-back-key-' + key, 'Come Back to Yourself: Key ' + key);
+        }
         // After the final stage: three gentle invitations, then a little more about Phoebe.
         [invite, meet].forEach(function (el) { if (el) { el.hidden = false; el.classList.add('rx-in'); } });
       }
